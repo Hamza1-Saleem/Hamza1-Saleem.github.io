@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hamza Saleem Portfolio</title>
+<meta name="claude:search" content="A professional personal portfolio website for an AI reliability researcher and senior software test engineer. Visitors read the profile, publications, experience, projects, skills and contact details, and can switch the whole page between six languages including right-to-left scripts. It looks like a clean ruled research report with a dark test-run panel showing career milestones as passing checks. Also known as a CV website, academic homepage or personal resume site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Sans+KR:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE professional, confident, researcher + engineer
+   IDEA a passing test report: the career reads as a spec where every check is green
+   PICTURE a dark test-run panel listing milestones as passed checks with a reliability bar
+   COLOUR stone ground, black ink, brick accent, white panels; night #171513
+   TYPE Schibsted Grotesk display + text, JetBrains Mono inside the panel only
+   LAYOUT title and stats across the top, panel full width beneath; stacked on phones */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#111,#eeeae4);--mute:light-dark(#55524d,#a9a39b);--panel:light-dark(#fff,#211e1b);--rule:light-dark(#cfcac2,#36322d);--brick:light-dark(#c8371e,#ff6a4d);--term:#121110;--termink:#e7e4df;--pass:#58c27d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+:lang(ur) body,:lang(ar) body,body:lang(ur),body:lang(ar){font-family:"Noto Naskh Arabic","Schibsted Grotesk",serif;line-height:1.85}
+body:lang(ko){font-family:"Noto Sans KR","Schibsted Grotesk",sans-serif}
+body:lang(zh){font-family:"Noto Sans SC","Schibsted Grotesk",sans-serif}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.08;letter-spacing:-.02em;margin:0 0 24px;font-weight:800;text-wrap:balance}
+h3{font-size:19px;line-height:1.3;margin:0}
+.ltr{direction:ltr;unicode-bidi:isolate}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.mono{width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800;font-size:15px;flex:none}
+.brand{font-weight:800;font-size:17px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.nav{display:flex;gap:4px;flex-wrap:wrap;margin-inline-start:auto}
+.nav a{text-decoration:none;padding:8px 10px;border-radius:8px;font-size:15px;color:var(--mute)}
+.nav a:hover{color:var(--ink);background:var(--panel)}
+.lang{display:flex;align-items:center;gap:6px}
+.lang select{font:inherit;font-size:16px;min-height:44px;padding:6px 34px 6px 12px;border:1.5px solid var(--ink);border-radius:10px;background:var(--panel);color:var(--ink);cursor:pointer;appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 17px) 55%,calc(100% - 12px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+[dir=rtl] .lang select{padding:6px 12px 6px 34px;background-position:17px 55%,12px 55%}
+.lang svg{flex:none}
+select:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+@media(max-width:860px){.nav{display:none}.lang{margin-inline-start:auto}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="mono">HS</span><span data-t="name">Hamza Saleem</span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#about" data-t="nAbout">About</a>
+      <a href="#publications" data-t="nPubs">Publications</a>
+      <a href="#experience" data-t="nExp">Experience</a>
+      <a href="#projects" data-t="nProj">Projects</a>
+      <a href="#skills" data-t="nSkills">Skills</a>
+      <a href="#contact" data-t="nContact">Contact</a>
+    </nav>
+    <label class="lang"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3 3.2 3 15.8 0 19M12 2.5c-3 3.2-3 15.8 0 19"/></svg>
+      <span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)" data-t="langLabel">Language</span>
+      <select id="langSel">
+        <option value="en">English</option>
+        <option value="ur">اردو</option>
+        <option value="ar">العربية</option>
+        <option value="de">Deutsch</option>
+        <option value="ko">한국어</option>
+        <option value="zh">中文</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<style>
+.hero{padding-bottom:0}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.hero h1{font-size:clamp(40px,6vw,72px);line-height:1.02;letter-spacing:-.03em;margin:0 0 10px;font-weight:800}
+.role{font-size:clamp(19px,2vw,23px);font-weight:500;margin:0 0 16px}
+.role b{color:var(--brick);font-weight:700}
+.intro{font-size:17px;color:var(--mute);max-width:62ch;margin:0 0 22px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:10px;border:1.5px solid var(--ink);text-decoration:none;font-weight:700;font-size:15px;background:var(--panel)}
+.btn.p{background:var(--brick);border-color:var(--brick);color:#fff}
+.btn:hover{transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:2px solid var(--ink)}
+.stat{padding:16px 4px 14px;border-bottom:1px solid var(--rule)}
+.stat:nth-child(odd){border-inline-end:1px solid var(--rule);padding-inline-end:16px}
+.stat:nth-child(even){padding-inline-start:16px}
+.stat b{display:block;font-size:clamp(30px,3.6vw,44px);line-height:1;letter-spacing:-.02em;font-weight:800}
+.stat span{font-size:14px;color:var(--mute)}
+.stat.k b{color:var(--brick)}
+.seek{margin-top:16px;display:flex;gap:10px;align-items:flex-start;font-size:15px;font-weight:500}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--pass);margin-top:7px;flex:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--pass) 25%,transparent)}
+@media(max-width:820px){.hgrid{grid-template-columns:1fr}}
+</style>
+<section class="band hero" id="top">
+  <div class="wrap hgrid">
+    <div>
+      <h1 data-t="name">Hamza Saleem</h1>
+      <p class="role" data-th="role"></p>
+      <p class="intro" data-t="intro"></p>
+      <div class="btns">
+        <a class="btn p" href="mailto:hamzasaleemsepra786@gmail.com"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span data-t="bEmail">Email me</span></a>
+        <a class="btn" href="https://www.linkedin.com/in/hamza-saleem-954baa1ba" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/Hamza1-Saleem" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://scholar.google.com/citations?user=-QmT-gcAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>
+      </div>
+    </div>
+    <div>
+      <div class="stats">
+        <div class="stat k"><b class="ltr">3.86</b><span data-t="s1">MPhil CGPA (out of 4.00)</span></div>
+        <div class="stat"><b class="ltr">9</b><span data-t="s2">Research papers</span></div>
+        <div class="stat"><b class="ltr">5+</b><span data-t="s3">Years in industry</span></div>
+        <div class="stat k"><b class="ltr">2026</b><span data-t="s4">Best Paper Award, ICDSG</span></div>
+      </div>
+      <p class="seek"><span class="dot"></span><span data-t="seek"></span></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.runband{padding-top:clamp(24px,3vw,40px)}
+.run{background:var(--term);color:var(--termink);border-radius:18px;overflow:hidden;box-shadow:0 1px 0 #fff2 inset}
+.run .bar{display:flex;align-items:center;gap:8px;padding:12px 18px;border-bottom:1px solid #ffffff1a;font:13px/1 "JetBrains Mono",monospace;color:#a9a39b;direction:ltr}
+.run .bar i{width:11px;height:11px;border-radius:50%;background:#3a3632;display:block}
+.run .bar i:first-child{background:var(--brick)}
+.run .bar span{margin-inline-start:10px}
+.run .bar em{margin-left:auto;font-style:normal;color:var(--pass)}
+.rbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 40px;padding:22px clamp(18px,3vw,36px) 8px}
+.check{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px dashed #ffffff1f;opacity:0;animation:in .4s ease forwards}
+.check .ok{color:var(--pass);font:600 15px "JetBrains Mono",monospace}
+.check .tx{font-size:16px}
+.check .ms{font:13px "JetBrains Mono",monospace;color:#8b857d;white-space:nowrap;direction:ltr}
+@keyframes in{to{opacity:1}}
+.rfoot{padding:16px clamp(18px,3vw,36px) 22px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;font:14px "JetBrains Mono",monospace;direction:ltr}
+.meter{height:10px;border-radius:6px;background:#2a2724;overflow:hidden}
+.meter i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--pass),#9be3b2);transform-origin:left;animation:grow 1.6s ease}
+@keyframes grow{from{transform:scaleX(0)}}
+.rfoot b{color:var(--pass)}
+@media(max-width:760px){.rbody{grid-template-columns:1fr}.check .ms{display:none}.check{grid-template-columns:auto minmax(0,1fr)}}
+</style>
+<section class="band runband" aria-label="Highlights">
+  <div class="wrap">
+    <div class="run">
+      <div class="bar"><i></i><i></i><i></i><span>career.spec.ts</span><em id="passCount">6 passed</em></div>
+      <div class="rbody" id="checks"></div>
+      <div class="rfoot"><span>reliability</span><div class="meter"><i></i></div><b>100%</b></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+.lead{font-size:18px;margin:0 0 16px}
+.about p{margin:0 0 14px;max-width:68ch}
+.ints{list-style:none;padding:0;margin:0;border-top:2px solid var(--ink)}
+.ints li{display:flex;gap:14px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--rule);font-weight:500}
+.ints li::before{content:"";width:9px;height:9px;background:var(--brick);border-radius:2px;flex:none;transform:translateY(-1px)}
+.subh{font-size:15px;color:var(--mute);margin:0 0 10px;font-weight:700}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+</style>
+<section class="band about" id="about">
+  <div class="wrap two">
+    <div>
+      <h2 data-t="hAbout">About me</h2>
+      <p class="lead" data-t="a1"></p>
+      <p data-t="a2"></p>
+      <p data-t="a3"></p>
+    </div>
+    <div>
+      <p class="subh" data-t="hInt">Research interests</p>
+      <ul class="ints" id="ints"></ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.alt{background:var(--panel);border-block:1px solid var(--rule)}
+.phead{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between;margin-bottom:20px}
+.phead h2{margin:0}
+.filt{display:flex;flex-wrap:wrap;gap:8px}
+.filt button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--rule);background:transparent;color:var(--ink);cursor:pointer}
+.filt button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pubs{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.pub{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:20px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.pub .y{font-weight:800;font-size:15px}
+.pub .y small{display:block;font-weight:500;color:var(--mute);font-size:13px;margin-top:2px}
+.pub .ti{font-weight:700;font-size:17px;line-height:1.4;direction:ltr;text-align:start;unicode-bidi:plaintext}
+.pub .au,.pub .ve{font-size:15px;color:var(--mute);direction:ltr;unicode-bidi:plaintext}
+.pub .au b{color:var(--ink)}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;margin-top:8px;margin-inline-end:6px;border:1px solid var(--rule)}
+.tag.award{background:var(--brick);color:#fff;border-color:var(--brick)}
+.tag.rev{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.doi{font-size:14px;font-weight:700;color:var(--brick)}
+@media(max-width:600px){.pub{grid-template-columns:1fr;gap:6px}}
+</style>
+<section class="band alt" id="publications">
+  <div class="wrap">
+    <div class="phead">
+      <h2 data-t="hPubs">Publications</h2>
+      <div class="filt" id="filt" role="group"></div>
+    </div>
+    <ul class="pubs" id="pubs"></ul>
+  </div>
+</section>
+
+<style>
+.tl{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.job{display:grid;grid-template-columns:12em minmax(0,1fr);gap:24px;padding:22px 0;border-bottom:1px solid var(--rule)}
+.job .when{font-weight:700;font-size:15px;white-space:nowrap}
+.job .kind{display:inline-block;font-size:13px;color:var(--mute);margin-top:4px}
+.job .org{color:var(--mute);font-size:15px;margin:2px 0 8px}
+.job p{margin:0;max-width:72ch}
+.job.cur .when{color:var(--brick)}
+@media(max-width:600px){.job{grid-template-columns:1fr;gap:4px}}
+</style>
+<section class="band" id="experience">
+  <div class="wrap">
+    <h2 data-t="hExp">Experience</h2>
+    <ul class="tl" id="jobs"></ul>
+  </div>
+</section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}
+.card{background:var(--bg);border:1px solid var(--rule);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.card .k{font-size:13px;font-weight:700;color:var(--brick)}
+.card p{margin:0;font-size:15.5px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px;direction:ltr;justify-content:flex-start}
+[dir=rtl] .chips{justify-content:flex-end}
+.chips span{font-size:13px;padding:3px 9px;border-radius:6px;background:var(--panel);border:1px solid var(--rule)}
+</style>
+<section class="band alt" id="projects">
+  <div class="wrap">
+    <h2 data-t="hProj">Selected projects</h2>
+    <div class="cards" id="projs"></div>
+  </div>
+</section>
+
+<style>
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 32px;border-top:2px solid var(--ink)}
+.skg{padding:18px 0;border-bottom:1px solid var(--rule)}
+.skg h3{font-size:16px;margin-bottom:10px}
+.skg .chips span{background:var(--panel);font-size:14px;padding:5px 10px}
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:8px}
+.ed{border:1px solid var(--rule);border-radius:14px;padding:20px;background:var(--panel)}
+.ed .g{font-size:30px;font-weight:800;letter-spacing:-.02em;color:var(--brick);line-height:1.1}
+.ed .s{color:var(--mute);font-size:15px}
+.ed p{margin:8px 0 0;font-size:15px}
+.lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:48px}
+.plain{list-style:none;padding:0;margin:0;border-top:2px solid var(--ink)}
+.plain li{padding:11px 0;border-bottom:1px solid var(--rule);font-size:15.5px}
+.plain li small{color:var(--mute);white-space:nowrap}
+@media(max-width:720px){.edu,.lists{grid-template-columns:1fr}}
+</style>
+<section class="band" id="skills">
+  <div class="wrap">
+    <h2 data-t="hSkills">Skills</h2>
+    <div class="sk" id="skills-g"></div>
+    <div class="lists">
+      <div>
+        <h2 data-t="hEdu">Education</h2>
+        <div class="edu" id="edu" style="grid-template-columns:1fr"></div>
+      </div>
+      <div>
+        <h2 data-t="hAw">Awards and certifications</h2>
+        <ul class="plain" id="awards"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--ink);color:var(--bg)}
+.contact h2{color:var(--bg)}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.contact p{margin:0 0 20px;max-width:56ch;font-size:17px;opacity:.85}
+.cl{list-style:none;margin:0;padding:0;border-top:1px solid color-mix(in srgb,var(--bg) 30%,transparent)}
+.cl li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;padding:14px 0;border-bottom:1px solid color-mix(in srgb,var(--bg) 30%,transparent)}
+.cl span{opacity:.7;font-size:15px}
+.cl a,.cl b{font-weight:700;direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}
+.copy{font:inherit;font-weight:700;min-height:44px;padding:10px 18px;border-radius:10px;border:0;background:var(--brick);color:#fff;cursor:pointer;font-size:15px}
+footer{padding:20px max(5vw,16px);font-size:14px;color:var(--mute);text-align:center}
+@media(max-width:760px){.cgrid{grid-template-columns:1fr}}
+</style>
+<section class="band contact" id="contact">
+  <div class="wrap cgrid">
+    <div>
+      <h2 data-t="hContact">Let's work together</h2>
+      <p data-t="cText"></p>
+      <button class="copy" id="copyBtn" type="button" data-t="copy">Copy email address</button>
+    </div>
+    <ul class="cl">
+      <li><span data-t="lEmail">Email</span><a href="mailto:hamzasaleemsepra786@gmail.com">hamzasaleemsepra786@gmail.com</a></li>
+      <li><span data-t="lPhone">Phone / WhatsApp</span><a href="tel:+923237879143">+92 323 7879143</a></li>
+      <li><span data-t="lLoc">Location</span><b data-t="loc">Lahore, Pakistan</b></li>
+      <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/hamza-saleem-954baa1ba" target="_blank" rel="noopener">linkedin.com/in/hamza-saleem-954baa1ba</a></li>
+      <li><span>GitHub</span><a href="https://github.com/Hamza1-Saleem" target="_blank" rel="noopener">github.com/Hamza1-Saleem</a></li>
+    </ul>
+  </div>
+</section>
+<footer><span data-t="foot"></span> · <span class="ltr">© 2026 Hamza Saleem</span></footer>
+
+<script>
+{
+const T={
+en:{name:"Hamza Saleem",nAbout:"About",nPubs:"Publications",nExp:"Experience",nProj:"Projects",nSkills:"Skills",nContact:"Contact",langLabel:"Language",
+role:"Senior SDET and <b>AI reliability researcher</b>",
+intro:"I test, measure and explain AI systems so they can be trusted. I combine five years of industry test automation with research on LLM agents, explainable AI and AI security.",
+bEmail:"Email me",s1:"MPhil CGPA (out of 4.00)",s2:"Research papers",s3:"Years in industry",s4:"Best Paper Award, ICDSG",
+seek:"Looking for a fully funded PhD (Fall 2027) in trustworthy and explainable AI, and open to remote SDET and AI quality roles.",
+checks:["MPhil Data Science, CGPA 3.86 / 4.00","Best Paper Award, ICDSG 2026 (IEEE Indonesia Section)","9 research papers: 5 accepted, 4 under review","5+ years testing web, mobile, API and AI systems","LLM output evaluation and prompt-injection testing","Open to a funded PhD and remote roles"],passed:"passed",
+hAbout:"About me",
+a1:"I study how to make AI systems trustworthy: how to measure, explain and test the reliability and security of LLM-based agents and deep learning models.",
+a2:"I am an MPhil student in Data Science at NCBA&E, Lahore. My thesis, supervised by Dr. Fahad Ahmed, builds an attention-driven transformer and SHAP-based explainable intrusion detection system for imbalanced cybersecurity traffic.",
+a3:"In industry I work as a Senior SDET. I evaluate LLM outputs with golden datasets and tolerance-based assertions, test for prompt injection, verify financial data with SQL and build CI quality gates that block bad releases.",
+hInt:"Research interests",ints:["Reliability and testing of LLM-based and agentic AI systems","Explainable artificial intelligence (XAI)","AI for cybersecurity and intrusion detection","Federated learning","Deep learning and transformers","Software engineering for AI"],
+hPubs:"Publications",fAll:"All",fJ:"Journal",fC:"Conference",fR:"Under review",kJ:"Journal",kC:"Conference",kR:"Under review",best:"Best Paper Award",
+hExp:"Experience",present:"Present",kInd:"Industry",kRes:"Research",
+hProj:"Selected projects",hSkills:"Skills",hEdu:"Education",hAw:"Awards and certifications",
+hContact:"Let's work together",cText:"I'm happy to hear from professors about funded PhD positions, and from teams that need someone to test and evaluate AI products.",copy:"Copy email address",copied:"Email copied",lEmail:"Email",lPhone:"Phone / WhatsApp",lLoc:"Location",loc:"Lahore, Pakistan",foot:"Built as a living CV"},
+ur:{name:"حمزہ سلیم",nAbout:"تعارف",nPubs:"تحقیقی مقالے",nExp:"تجربہ",nProj:"منصوبے",nSkills:"مہارتیں",nContact:"رابطہ",langLabel:"زبان",
+role:"سینئر SDET اور <b>اے آئی کی قابلِ اعتمادی کے محقق</b>",
+intro:"میں اے آئی سسٹمز کو جانچتا، پرکھتا اور ان کی وضاحت کرتا ہوں تاکہ ان پر بھروسہ کیا جا سکے۔ میرے پاس ٹیسٹ آٹومیشن کا پانچ سالہ صنعتی تجربہ ہے اور میں LLM ایجنٹس، قابلِ وضاحت اے آئی اور اے آئی سیکیورٹی پر تحقیق کرتا ہوں۔",
+bEmail:"ای میل کریں",s1:"ایم فل CGPA (4.00 میں سے)",s2:"تحقیقی مقالے",s3:"سال صنعتی تجربہ",s4:"بہترین مقالہ ایوارڈ، ICDSG",
+seek:"قابلِ اعتماد اور قابلِ وضاحت اے آئی میں مکمل فنڈڈ پی ایچ ڈی (Fall 2027) کا خواہاں، اور ریموٹ SDET و اے آئی کوالٹی کے عہدوں کے لیے دستیاب۔",
+checks:["ایم فل ڈیٹا سائنس، CGPA 3.86 / 4.00","بہترین مقالہ ایوارڈ، ICDSG 2026 (IEEE انڈونیشیا سیکشن)","9 تحقیقی مقالے: 5 منظور شدہ، 4 زیرِ جائزہ","ویب، موبائل، API اور اے آئی سسٹمز کی جانچ کا 5+ سالہ تجربہ","LLM نتائج کی جانچ اور پرامپٹ انجیکشن ٹیسٹنگ","فنڈڈ پی ایچ ڈی اور ریموٹ ملازمت کے لیے دستیاب"],passed:"کامیاب",
+hAbout:"میرا تعارف",
+a1:"میری تحقیق کا موضوع یہ ہے کہ اے آئی سسٹمز کو قابلِ بھروسہ کیسے بنایا جائے: LLM پر مبنی ایجنٹس اور ڈیپ لرننگ ماڈلز کی قابلِ اعتمادی اور سیکیورٹی کو کیسے ناپا، سمجھایا اور جانچا جائے۔",
+a2:"میں NCBA&E لاہور میں ڈیٹا سائنس میں ایم فل کر رہا ہوں۔ ڈاکٹر فہد احمد کی نگرانی میں میرا مقالہ غیر متوازن سائبر سیکیورٹی ٹریفک کے لیے اٹینشن پر مبنی ٹرانسفارمر اور SHAP کے ذریعے قابلِ وضاحت انٹروژن ڈیٹیکشن سسٹم تیار کرتا ہے۔",
+a3:"صنعت میں میں سینئر SDET کے طور پر کام کرتا ہوں۔ میں گولڈن ڈیٹا سیٹس کے ذریعے LLM کے نتائج پرکھتا ہوں، پرامپٹ انجیکشن کی جانچ کرتا ہوں، SQL سے مالیاتی ڈیٹا کی تصدیق کرتا ہوں اور ایسے CI کوالٹی گیٹس بناتا ہوں جو ناقص ریلیز روک دیتے ہیں۔",
+hInt:"تحقیقی دلچسپیاں",ints:["LLM پر مبنی اور ایجنٹک اے آئی سسٹمز کی قابلِ اعتمادی اور جانچ","قابلِ وضاحت مصنوعی ذہانت (XAI)","سائبر سیکیورٹی اور انٹروژن ڈیٹیکشن کے لیے اے آئی","فیڈریٹڈ لرننگ","ڈیپ لرننگ اور ٹرانسفارمرز","اے آئی کے لیے سافٹ ویئر انجینئرنگ"],
+hPubs:"تحقیقی مقالے",fAll:"سب",fJ:"جریدہ",fC:"کانفرنس",fR:"زیرِ جائزہ",kJ:"جریدہ",kC:"کانفرنس",kR:"زیرِ جائزہ",best:"بہترین مقالہ ایوارڈ",
+hExp:"تجربہ",present:"تاحال",kInd:"صنعت",kRes:"تحقیق",
+hProj:"منتخب منصوبے",hSkills:"مہارتیں",hEdu:"تعلیم",hAw:"اعزازات اور سرٹیفکیٹس",
+hContact:"آئیے مل کر کام کریں",cText:"فنڈڈ پی ایچ ڈی کے سلسلے میں پروفیسرز اور اے آئی پروڈکٹس کی جانچ کے لیے ماہر کی تلاش میں ٹیموں سے رابطے کا خیرمقدم ہے۔",copy:"ای میل ایڈریس کاپی کریں",copied:"ای میل کاپی ہو گئی",lEmail:"ای میل",lPhone:"فون / واٹس ایپ",lLoc:"مقام",loc:"لاہور، پاکستان",foot:"ایک زندہ سی وی کے طور پر تیار کردہ"},
+ar:{name:"حمزة سليم",nAbout:"نبذة",nPubs:"المنشورات",nExp:"الخبرة",nProj:"المشاريع",nSkills:"المهارات",nContact:"تواصل",langLabel:"اللغة",
+role:"مهندس أول لأتمتة الاختبارات (SDET) و<b>باحث في موثوقية الذكاء الاصطناعي</b>",
+intro:"أختبر أنظمة الذكاء الاصطناعي وأقيسها وأفسّر سلوكها حتى يمكن الوثوق بها. أجمع بين خمس سنوات من الخبرة الصناعية في أتمتة الاختبارات والبحث في وكلاء النماذج اللغوية الكبيرة والذكاء الاصطناعي القابل للتفسير وأمن الذكاء الاصطناعي.",
+bEmail:"راسلني",s1:"المعدل التراكمي للماجستير (من 4.00)",s2:"أوراق بحثية",s3:"سنوات من الخبرة الصناعية",s4:"جائزة أفضل ورقة بحثية، ICDSG",
+seek:"أبحث عن منحة دكتوراه ممولة بالكامل (خريف 2027) في الذكاء الاصطناعي الموثوق والقابل للتفسير، ومتاح لوظائف SDET وجودة الذكاء الاصطناعي عن بُعد.",
+checks:["ماجستير في علم البيانات، معدل 3.86 / 4.00","جائزة أفضل ورقة بحثية، ICDSG 2026 (قسم IEEE إندونيسيا)","9 أوراق بحثية: 5 مقبولة و4 قيد المراجعة","أكثر من 5 سنوات في اختبار أنظمة الويب والجوال وواجهات API والذكاء الاصطناعي","تقييم مخرجات النماذج اللغوية واختبار حقن الأوامر","متاح لدكتوراه ممولة ووظائف عن بُعد"],passed:"ناجح",
+hAbout:"نبذة عني",
+a1:"أدرس كيف نجعل أنظمة الذكاء الاصطناعي جديرة بالثقة: كيف نقيس موثوقية وأمن الوكلاء المبنيين على النماذج اللغوية ونماذج التعلم العميق، ونفسّرها ونختبرها.",
+a2:"أدرس الماجستير في علم البيانات في كلية NCBA&E بلاهور. تبني أطروحتي، بإشراف الدكتور فهد أحمد، نظامًا قابلًا للتفسير لكشف التسلل يعتمد على المحوّلات وآلية الانتباه وتقنية SHAP لحركة مرور أمنية غير متوازنة.",
+a3:"أعمل في القطاع الصناعي مهندسًا أول لأتمتة الاختبارات. أقيّم مخرجات النماذج اللغوية باستخدام مجموعات بيانات مرجعية، وأختبر هجمات حقن الأوامر، وأتحقق من البيانات المالية عبر SQL، وأبني بوابات جودة في CI تمنع الإصدارات المعيبة.",
+hInt:"الاهتمامات البحثية",ints:["موثوقية واختبار أنظمة الذكاء الاصطناعي الوكيلة والمبنية على النماذج اللغوية","الذكاء الاصطناعي القابل للتفسير (XAI)","الذكاء الاصطناعي للأمن السيبراني وكشف التسلل","التعلم الاتحادي","التعلم العميق والمحوّلات","هندسة البرمجيات للذكاء الاصطناعي"],
+hPubs:"المنشورات",fAll:"الكل",fJ:"مجلات",fC:"مؤتمرات",fR:"قيد المراجعة",kJ:"مجلة",kC:"مؤتمر",kR:"قيد المراجعة",best:"جائزة أفضل ورقة",
+hExp:"الخبرة",present:"حتى الآن",kInd:"عمل صناعي",kRes:"بحث",
+hProj:"مشاريع مختارة",hSkills:"المهارات",hEdu:"التعليم",hAw:"الجوائز والشهادات",
+hContact:"لنعمل معًا",cText:"يسعدني تواصل الأساتذة بشأن منح الدكتوراه الممولة، والفرق التي تحتاج إلى من يختبر منتجات الذكاء الاصطناعي ويقيّمها.",copy:"نسخ البريد الإلكتروني",copied:"تم نسخ البريد",lEmail:"البريد الإلكتروني",lPhone:"الهاتف / واتساب",lLoc:"الموقع",loc:"لاهور، باكستان",foot:"سيرة ذاتية حيّة"},
+de:{name:"Hamza Saleem",nAbout:"Über mich",nPubs:"Publikationen",nExp:"Erfahrung",nProj:"Projekte",nSkills:"Kompetenzen",nContact:"Kontakt",langLabel:"Sprache",
+role:"Senior SDET und <b>Forscher für KI-Zuverlässigkeit</b>",
+intro:"Ich teste, messe und erkläre KI-Systeme, damit man ihnen vertrauen kann. Ich verbinde fünf Jahre Testautomatisierung in der Industrie mit Forschung zu LLM-Agenten, erklärbarer KI und KI-Sicherheit.",
+bEmail:"E-Mail schreiben",s1:"MPhil-Notenschnitt (von 4,00)",s2:"Forschungsarbeiten",s3:"Jahre Industrieerfahrung",s4:"Best Paper Award, ICDSG",
+seek:"Auf der Suche nach einer voll finanzierten Promotionsstelle (Herbst 2027) in vertrauenswürdiger und erklärbarer KI; offen für Remote-Stellen als SDET oder in der KI-Qualitätssicherung.",
+checks:["MPhil Data Science, CGPA 3,86 / 4,00","Best Paper Award, ICDSG 2026 (IEEE Indonesia Section)","9 Forschungsarbeiten: 5 angenommen, 4 in Begutachtung","Über 5 Jahre Tests von Web-, Mobile-, API- und KI-Systemen","Bewertung von LLM-Ausgaben und Prompt-Injection-Tests","Offen für eine finanzierte Promotion und Remote-Stellen"],passed:"bestanden",
+hAbout:"Über mich",
+a1:"Ich erforsche, wie KI-Systeme vertrauenswürdig werden: wie man Zuverlässigkeit und Sicherheit von LLM-basierten Agenten und Deep-Learning-Modellen misst, erklärt und testet.",
+a2:"Ich studiere im MPhil Data Science am NCBA&E in Lahore. Meine Abschlussarbeit bei Dr. Fahad Ahmed entwickelt ein erklärbares Intrusion-Detection-System mit Attention-Transformer und SHAP für unausgewogenen Netzwerkverkehr.",
+a3:"In der Industrie arbeite ich als Senior SDET. Ich bewerte LLM-Ausgaben mit Golden Datasets, teste auf Prompt Injection, prüfe Finanzdaten per SQL und baue CI-Quality-Gates, die fehlerhafte Releases stoppen.",
+hInt:"Forschungsinteressen",ints:["Zuverlässigkeit und Testen von LLM-basierten und agentischen KI-Systemen","Erklärbare künstliche Intelligenz (XAI)","KI für Cybersicherheit und Intrusion Detection","Föderiertes Lernen","Deep Learning und Transformer","Software Engineering für KI"],
+hPubs:"Publikationen",fAll:"Alle",fJ:"Zeitschrift",fC:"Konferenz",fR:"In Begutachtung",kJ:"Zeitschrift",kC:"Konferenz",kR:"In Begutachtung",best:"Best Paper Award",
+hExp:"Erfahrung",present:"heute",kInd:"Industrie",kRes:"Forschung",
+hProj:"Ausgewählte Projekte",hSkills:"Kompetenzen",hEdu:"Ausbildung",hAw:"Auszeichnungen und Zertifikate",
+hContact:"Lassen Sie uns zusammenarbeiten",cText:"Ich freue mich über Nachrichten von Professorinnen und Professoren zu finanzierten Promotionsstellen und von Teams, die KI-Produkte testen und bewerten lassen möchten.",copy:"E-Mail-Adresse kopieren",copied:"E-Mail kopiert",lEmail:"E-Mail",lPhone:"Telefon / WhatsApp",lLoc:"Standort",loc:"Lahore, Pakistan",foot:"Ein lebendiger Lebenslauf"},
+ko:{name:"함자 살림 (Hamza Saleem)",nAbout:"소개",nPubs:"논문",nExp:"경력",nProj:"프로젝트",nSkills:"기술",nContact:"연락처",langLabel:"언어",
+role:"시니어 SDET 및 <b>AI 신뢰성 연구자</b>",
+intro:"저는 AI 시스템을 신뢰할 수 있도록 테스트하고, 측정하고, 설명합니다. 5년간의 산업 현장 테스트 자동화 경험과 LLM 에이전트, 설명 가능한 AI, AI 보안 연구를 결합합니다.",
+bEmail:"이메일 보내기",s1:"석사(MPhil) 학점 (4.00 만점)",s2:"연구 논문",s3:"년 산업 경력",s4:"최우수 논문상, ICDSG",
+seek:"신뢰할 수 있고 설명 가능한 AI 분야의 전액 장학 박사과정(2027년 가을)을 찾고 있으며, 원격 SDET 및 AI 품질 직무도 환영합니다.",
+checks:["데이터 사이언스 석사(MPhil), 학점 3.86 / 4.00","최우수 논문상, ICDSG 2026 (IEEE 인도네시아 섹션)","연구 논문 9편: 게재 승인 5편, 심사 중 4편","웹·모바일·API·AI 시스템 테스트 경력 5년 이상","LLM 출력 평가 및 프롬프트 인젝션 테스트","장학 박사과정 및 원격 근무 가능"],passed:"통과",
+hAbout:"소개",
+a1:"저는 AI 시스템을 신뢰할 수 있게 만드는 방법을 연구합니다. 즉, LLM 기반 에이전트와 딥러닝 모델의 신뢰성과 보안을 측정하고, 설명하고, 테스트하는 방법입니다.",
+a2:"현재 라호르 NCBA&E에서 데이터 사이언스 석사(MPhil) 과정을 밟고 있습니다. Fahad Ahmed 박사의 지도 아래, 불균형한 사이버 보안 트래픽을 위한 어텐션 기반 트랜스포머와 SHAP 기반의 설명 가능한 침입 탐지 시스템을 개발하고 있습니다.",
+a3:"산업 현장에서는 시니어 SDET로 일합니다. 골든 데이터셋으로 LLM 출력을 평가하고, 프롬프트 인젝션을 테스트하며, SQL로 금융 데이터를 검증하고, 결함 있는 릴리스를 막는 CI 품질 게이트를 구축합니다.",
+hInt:"연구 관심 분야",ints:["LLM 기반 및 에이전트형 AI 시스템의 신뢰성과 테스트","설명 가능한 인공지능 (XAI)","사이버 보안 및 침입 탐지를 위한 AI","연합 학습","딥러닝과 트랜스포머","AI를 위한 소프트웨어 공학"],
+hPubs:"논문",fAll:"전체",fJ:"저널",fC:"학회",fR:"심사 중",kJ:"저널",kC:"학회",kR:"심사 중",best:"최우수 논문상",
+hExp:"경력",present:"현재",kInd:"산업",kRes:"연구",
+hProj:"주요 프로젝트",hSkills:"기술",hEdu:"학력",hAw:"수상 및 자격증",
+hContact:"함께 일해요",cText:"장학 박사과정에 관해 연락 주실 교수님, 그리고 AI 제품을 테스트하고 평가할 사람이 필요한 팀의 연락을 기다립니다.",copy:"이메일 주소 복사",copied:"이메일이 복사되었습니다",lEmail:"이메일",lPhone:"전화 / WhatsApp",lLoc:"위치",loc:"파키스탄 라호르",foot:"계속 업데이트되는 이력서"},
+zh:{name:"哈姆扎·萨利姆 (Hamza Saleem)",nAbout:"关于",nPubs:"论文",nExp:"经历",nProj:"项目",nSkills:"技能",nContact:"联系",langLabel:"语言",
+role:"高级测试开发工程师 (SDET) 与 <b>AI 可靠性研究者</b>",
+intro:"我测试、度量并解释 AI 系统，让它们值得信赖。我将五年的行业测试自动化经验与大语言模型智能体、可解释 AI 和 AI 安全研究相结合。",
+bEmail:"发送邮件",s1:"硕士 (MPhil) 绩点（满分 4.00）",s2:"篇研究论文",s3:"年行业经验",s4:"最佳论文奖，ICDSG",
+seek:"正在寻求可信与可解释 AI 方向的全额资助博士职位（2027 年秋季），也欢迎远程 SDET 及 AI 质量相关职位。",
+checks:["数据科学硕士 (MPhil)，绩点 3.86 / 4.00","最佳论文奖，ICDSG 2026（IEEE 印度尼西亚分会）","9 篇研究论文：5 篇已录用，4 篇审稿中","5 年以上 Web、移动端、API 与 AI 系统测试经验","大语言模型输出评估与提示注入测试","可接受资助博士职位与远程工作"],passed:"通过",
+hAbout:"关于我",
+a1:"我研究如何让 AI 系统值得信赖：如何度量、解释和测试基于大语言模型的智能体与深度学习模型的可靠性和安全性。",
+a2:"我正在拉合尔 NCBA&E 攻读数据科学硕士 (MPhil)。在 Fahad Ahmed 博士指导下，我的论文针对不平衡的网络安全流量，构建了基于注意力机制 Transformer 和 SHAP 的可解释入侵检测系统。",
+a3:"在业界，我担任高级测试开发工程师。我用黄金数据集评估大语言模型输出，测试提示注入，用 SQL 校验金融数据，并搭建阻止缺陷版本发布的 CI 质量门禁。",
+hInt:"研究兴趣",ints:["基于大语言模型和智能体的 AI 系统的可靠性与测试","可解释人工智能 (XAI)","面向网络安全与入侵检测的 AI","联邦学习","深度学习与 Transformer","面向 AI 的软件工程"],
+hPubs:"论文",fAll:"全部",fJ:"期刊",fC:"会议",fR:"审稿中",kJ:"期刊",kC:"会议",kR:"审稿中",best:"最佳论文奖",
+hExp:"经历",present:"至今",kInd:"业界",kRes:"科研",
+hProj:"精选项目",hSkills:"技能",hEdu:"教育背景",hAw:"奖项与证书",
+hContact:"期待与您合作",cText:"欢迎教授就资助博士职位与我联系，也欢迎需要测试和评估 AI 产品的团队来信。",copy:"复制邮箱地址",copied:"邮箱已复制",lEmail:"邮箱",lPhone:"电话 / WhatsApp",lLoc:"所在地",loc:"巴基斯坦拉合尔",foot:"一份持续更新的简历"}
+};
+
+const ME="<b>Hamza Saleem</b>";
+const PUBS=[
+{k:"C",y:"2026",award:1,ti:"A Multidimensional Framework for Reliability Assessment and Explainable Evaluation of Agentic AI Systems",au:ME+", et al.",ve:"2nd International Conference on Data Science and Geoinformatics (ICDSG 2026), INABIMS & IEEE Indonesia Section"},
+{k:"J",y:"2025",ti:"Predictive Job Category Classification Using Deep Learning and Transformer Approaches",au:ME+", A. Saeed, M. Akram, A. Akhtar, M. M. Saleem",ve:"VAWKUM Transactions on Computer Sciences, 13(2), pp. 50–64",doi:"10.21015/vtcs.v13i2.2170"},
+{k:"C",y:"2026",ti:"Advancing Lung Cancer Detection Through Multi-CNN Analysis",au:ME+", et al.",ve:"ICETEC 2026"},
+{k:"C",y:"2026",ti:"A Comparative Study of YOLOv8 and YOLOv9 for Mobile Phone Detection in Vehicles with SHAP Explainability",au:ME+", et al.",ve:"ICNGC 2026"},
+{k:"C",y:"2026",ti:"Predictive Job Category Classification Using Machine Learning",au:ME+", et al.",ve:"ICNGC 2026"},
+{k:"R",y:"2027",ti:"An Explainable AI-Driven Intrusion Detection Framework for Cybersecurity Using Machine Learning",au:"Fahad Ahmed, "+ME+", Muhammad Adnan Khan, et al.",ve:"IARIA DIGITAL 2027 (conference)"},
+{k:"R",y:"2026",ti:"Attention-Driven Transformer and SHAP-Based Explainable Intrusion Detection System for Imbalanced Cybersecurity Traffic",au:ME+", et al.",ve:"Journal article"},
+{k:"R",y:"2026",ti:"Federated Explainable AI for Joint Energy Efficiency and V2V Communication Optimization in Connected Electric Vehicles",au:ME+", et al.",ve:"Journal article"},
+{k:"R",y:"2026",ti:"Federated Explainable Intelligence for Renewable-Aware Smart Grid Management: Energy Forecasting, Stability Assessment, and Adaptive Optimization",au:ME+", et al.",ve:"Journal article"}
+];
+
+const JOBS=[
+{cur:1,from:"2025",to:null,kind:"kInd",org:"Ozoned Digital (InsurTech), Lahore",
+ role:{en:"Senior SQA Engineer (SDET)",ur:"سینئر SQA انجینئر (SDET)",ar:"مهندس أول لضمان الجودة (SDET)",de:"Senior SQA Engineer (SDET)",ko:"시니어 SQA 엔지니어 (SDET)",zh:"高级软件质量工程师 (SDET)"},
+ d:{en:"Lead test strategy and automation across API, integration and UI layers, run as CI quality gates in GitHub Actions and Jenkins. Verify financial data integrity with SQL reconciliation and test access control with Burp Suite and OWASP ZAP.",
+ ur:"API، انٹیگریشن اور UI کی سطح پر ٹیسٹ حکمتِ عملی اور آٹومیشن کی قیادت، جو GitHub Actions اور Jenkins میں CI کوالٹی گیٹس کے طور پر چلتی ہے۔ SQL کے ذریعے مالیاتی ڈیٹا کی درستگی کی تصدیق اور Burp Suite و OWASP ZAP سے رسائی کے کنٹرول کی جانچ۔",
+ ar:"أقود استراتيجية الاختبار والأتمتة عبر طبقات API والتكامل وواجهة المستخدم، وتعمل كبوابات جودة في GitHub Actions وJenkins. أتحقق من سلامة البيانات المالية عبر مطابقة SQL، وأختبر صلاحيات الوصول باستخدام Burp Suite وOWASP ZAP.",
+ de:"Leitung von Teststrategie und Automatisierung über API-, Integrations- und UI-Ebene, ausgeführt als CI-Quality-Gates in GitHub Actions und Jenkins. Prüfung der Finanzdatenintegrität per SQL-Abgleich und Tests der Zugriffskontrolle mit Burp Suite und OWASP ZAP.",
+ ko:"API·통합·UI 계층 전반의 테스트 전략과 자동화를 주도하며, GitHub Actions와 Jenkins에서 CI 품질 게이트로 운영합니다. SQL 대사로 금융 데이터 무결성을 검증하고 Burp Suite와 OWASP ZAP으로 접근 제어를 테스트합니다.",
+ zh:"主导 API、集成和 UI 各层的测试策略与自动化，并在 GitHub Actions 和 Jenkins 中作为 CI 质量门禁运行。通过 SQL 对账校验金融数据完整性，并使用 Burp Suite 和 OWASP ZAP 测试访问控制。"}},
+{from:"2026",to:null,kind:"kRes",org:"NCBA&E, Lahore",
+ role:{en:"MPhil thesis research",ur:"ایم فل مقالہ تحقیق",ar:"بحث أطروحة الماجستير",de:"MPhil-Abschlussarbeit",ko:"석사 논문 연구",zh:"硕士论文研究"},
+ d:{en:"Designing an attention-driven transformer intrusion detection system for highly imbalanced traffic, with SHAP explanations that show analysts why each alert was raised. Supervisor: Dr. Fahad Ahmed.",
+ ur:"انتہائی غیر متوازن ٹریفک کے لیے اٹینشن پر مبنی ٹرانسفارمر انٹروژن ڈیٹیکشن سسٹم کی تیاری، جس میں SHAP وضاحتیں تجزیہ کاروں کو بتاتی ہیں کہ ہر الرٹ کیوں آیا۔ نگران: ڈاکٹر فہد احمد۔",
+ ar:"تصميم نظام لكشف التسلل قائم على المحوّلات وآلية الانتباه لحركة مرور شديدة عدم التوازن، مع تفسيرات SHAP توضح للمحللين سبب كل تنبيه. المشرف: د. فهد أحمد.",
+ de:"Entwicklung eines Attention-Transformer-Systems zur Angriffserkennung für stark unausgewogenen Verkehr, mit SHAP-Erklärungen, die zeigen, warum jeder Alarm ausgelöst wurde. Betreuer: Dr. Fahad Ahmed.",
+ ko:"극도로 불균형한 트래픽을 위한 어텐션 기반 트랜스포머 침입 탐지 시스템을 설계하고, 각 경보가 발생한 이유를 SHAP으로 설명합니다. 지도교수: Fahad Ahmed 박사.",
+ zh:"为高度不平衡的流量设计基于注意力机制 Transformer 的入侵检测系统，并用 SHAP 向分析人员解释每条告警的原因。导师：Fahad Ahmed 博士。"}},
+{from:"2023",to:"2025",kind:"kInd",org:"Friday Media Group, Lahore",
+ role:{en:"Senior SQA Engineer",ur:"سینئر SQA انجینئر",ar:"مهندس أول لضمان الجودة",de:"Senior SQA Engineer",ko:"시니어 SQA 엔지니어",zh:"高级软件质量工程师"},
+ d:{en:"Evaluated AI and LLM output quality with golden datasets and tolerance-based assertions, tested prompt injection and input sanitisation, and designed test strategies for ML pipelines including bias and accuracy analysis.",
+ ur:"گولڈن ڈیٹا سیٹس اور ٹالرنس پر مبنی اسرشنز سے اے آئی اور LLM نتائج کے معیار کی جانچ، پرامپٹ انجیکشن اور ان پٹ سینیٹائزیشن کی ٹیسٹنگ، اور ML پائپ لائنز کے لیے تعصب و درستگی کے تجزیے سمیت ٹیسٹ حکمتِ عملی کی تیاری۔",
+ ar:"قيّمت جودة مخرجات الذكاء الاصطناعي والنماذج اللغوية بمجموعات بيانات مرجعية وتأكيدات قائمة على هامش التسامح، واختبرت حقن الأوامر وتنقية المدخلات، وصممت استراتيجيات اختبار لخطوط تعلم الآلة تشمل تحليل التحيز والدقة.",
+ de:"Bewertung der Qualität von KI- und LLM-Ausgaben mit Golden Datasets und toleranzbasierten Assertions, Tests auf Prompt Injection und Eingabebereinigung sowie Teststrategien für ML-Pipelines inklusive Bias- und Genauigkeitsanalyse.",
+ ko:"골든 데이터셋과 허용 오차 기반 검증으로 AI·LLM 출력 품질을 평가하고, 프롬프트 인젝션과 입력 정제를 테스트했으며, 편향 및 정확도 분석을 포함한 ML 파이프라인 테스트 전략을 설계했습니다.",
+ zh:"使用黄金数据集和基于容差的断言评估 AI 与大语言模型输出质量，测试提示注入和输入清洗，并为机器学习流水线设计包含偏差与准确率分析的测试策略。"}},
+{from:"2021",to:"2023",kind:"kInd",org:"Unduit LLC, Lahore",
+ role:{en:"SQA Engineer",ur:"SQA انجینئر",ar:"مهندس ضمان الجودة",de:"SQA Engineer",ko:"SQA 엔지니어",zh:"软件质量工程师"},
+ d:{en:"Built web and mobile automation frameworks with Cypress, Selenium and Appium, and validated ML pipelines for reproducibility and data integrity.",
+ ur:"Cypress، Selenium اور Appium کے ساتھ ویب اور موبائل آٹومیشن فریم ورکس بنائے، اور ML پائپ لائنز کو دہرائے جانے کی صلاحیت اور ڈیٹا کی درستگی کے لیے جانچا۔",
+ ar:"بنيت أطر أتمتة للويب والجوال باستخدام Cypress وSelenium وAppium، وتحققت من قابلية تكرار خطوط تعلم الآلة وسلامة بياناتها.",
+ de:"Aufbau von Web- und Mobile-Automatisierungsframeworks mit Cypress, Selenium und Appium sowie Validierung von ML-Pipelines auf Reproduzierbarkeit und Datenintegrität.",
+ ko:"Cypress, Selenium, Appium으로 웹·모바일 자동화 프레임워크를 구축하고, ML 파이프라인의 재현성과 데이터 무결성을 검증했습니다.",
+ zh:"使用 Cypress、Selenium 和 Appium 搭建 Web 与移动端自动化框架，并验证机器学习流水线的可复现性和数据完整性。"}}
+];
+
+const PROJ=[
+{k:{en:"Research · Best Paper",ur:"تحقیق · بہترین مقالہ",ar:"بحث · أفضل ورقة",de:"Forschung · Best Paper",ko:"연구 · 최우수 논문",zh:"科研 · 最佳论文"},
+ t:{en:"Agentic AI reliability framework",ur:"ایجنٹک اے آئی قابلِ اعتمادی فریم ورک",ar:"إطار موثوقية الذكاء الاصطناعي الوكيل",de:"Zuverlässigkeits-Framework für agentische KI",ko:"에이전트형 AI 신뢰성 프레임워크",zh:"智能体 AI 可靠性框架"},
+ d:{en:"A multidimensional framework that assesses how reliable agentic AI systems are and explains how they are evaluated.",ur:"ایک کثیر جہتی فریم ورک جو ایجنٹک اے آئی سسٹمز کی قابلِ اعتمادی کو پرکھتا اور ان کی جانچ کی وضاحت کرتا ہے۔",ar:"إطار متعدد الأبعاد يقيّم موثوقية أنظمة الذكاء الاصطناعي الوكيلة ويفسّر طريقة تقييمها.",de:"Ein mehrdimensionales Framework, das die Zuverlässigkeit agentischer KI-Systeme bewertet und ihre Evaluation erklärbar macht.",ko:"에이전트형 AI 시스템의 신뢰성을 평가하고 평가 과정을 설명하는 다차원 프레임워크입니다.",zh:"一个多维框架，用于评估智能体 AI 系统的可靠性并解释其评估过程。"},tags:["LLM agents","XAI","Evaluation"]},
+{k:{en:"Research · Thesis",ur:"تحقیق · مقالہ",ar:"بحث · أطروحة",de:"Forschung · Abschlussarbeit",ko:"연구 · 석사 논문",zh:"科研 · 论文"},
+ t:{en:"Explainable intrusion detection",ur:"قابلِ وضاحت انٹروژن ڈیٹیکشن",ar:"كشف التسلل القابل للتفسير",de:"Erklärbare Angriffserkennung",ko:"설명 가능한 침입 탐지",zh:"可解释入侵检测"},
+ d:{en:"Transformer and SHAP models for imbalanced traffic, plus a leakage-aware DDoS framework on CICIDS2017 checked by cross-model agreement and feature ablation.",ur:"غیر متوازن ٹریفک کے لیے ٹرانسفارمر اور SHAP ماڈلز، نیز CICIDS2017 پر ڈیٹا لیکیج سے محفوظ DDoS فریم ورک جسے ماڈلز کی باہمی مطابقت اور فیچر ایبلیشن سے پرکھا گیا۔",ar:"نماذج محوّلات وSHAP لحركة المرور غير المتوازنة، وإطار لكشف هجمات DDoS على CICIDS2017 يراعي تسرب البيانات ويُتحقق منه بتوافق النماذج وحذف الخصائص.",de:"Transformer- und SHAP-Modelle für unausgewogenen Verkehr sowie ein leckagebewusstes DDoS-Framework auf CICIDS2017, geprüft durch Modellübereinstimmung und Feature-Ablation.",ko:"불균형 트래픽을 위한 트랜스포머·SHAP 모델과, 모델 간 일치도 및 특성 제거로 검증한 CICIDS2017 기반 누수 방지 DDoS 프레임워크입니다.",zh:"面向不平衡流量的 Transformer 与 SHAP 模型，以及基于 CICIDS2017、经跨模型一致性和特征消融验证的防数据泄漏 DDoS 检测框架。"},tags:["Transformers","SHAP","XGBoost","Security"]},
+{k:{en:"Research",ur:"تحقیق",ar:"بحث",de:"Forschung",ko:"연구",zh:"科研"},
+ t:{en:"Federated explainable AI",ur:"فیڈریٹڈ قابلِ وضاحت اے آئی",ar:"الذكاء الاصطناعي الاتحادي القابل للتفسير",de:"Föderierte erklärbare KI",ko:"연합 설명 가능 AI",zh:"联邦可解释 AI"},
+ d:{en:"Privacy-preserving, explainable models for connected electric vehicles and renewable-aware smart grids.",ur:"منسلک الیکٹرک گاڑیوں اور قابلِ تجدید توانائی والے اسمارٹ گرڈز کے لیے رازداری محفوظ رکھنے والے قابلِ وضاحت ماڈلز۔",ar:"نماذج قابلة للتفسير تحافظ على الخصوصية للمركبات الكهربائية المتصلة والشبكات الذكية المعتمدة على الطاقة المتجددة.",de:"Datenschutzfreundliche, erklärbare Modelle für vernetzte Elektrofahrzeuge und Smart Grids mit erneuerbaren Energien.",ko:"커넥티드 전기차와 재생에너지 기반 스마트 그리드를 위한 프라이버시 보호형 설명 가능 모델입니다.",zh:"面向网联电动汽车和可再生能源智能电网的隐私保护可解释模型。"},tags:["Federated learning","XAI","Energy"]},
+{k:{en:"Research",ur:"تحقیق",ar:"بحث",de:"Forschung",ko:"연구",zh:"科研"},
+ t:{en:"Vision and medical deep learning",ur:"وژن اور طبی ڈیپ لرننگ",ar:"التعلم العميق للرؤية والطب",de:"Deep Learning für Bildverarbeitung und Medizin",ko:"비전 및 의료 딥러닝",zh:"视觉与医学深度学习"},
+ d:{en:"YOLOv8 vs YOLOv9 for detecting phone use in vehicles, explained with SHAP, and multi-CNN analysis for lung cancer detection.",ur:"گاڑیوں میں فون کے استعمال کی شناخت کے لیے YOLOv8 اور YOLOv9 کا موازنہ SHAP وضاحت کے ساتھ، اور پھیپھڑوں کے کینسر کی شناخت کے لیے ملٹی CNN تجزیہ۔",ar:"مقارنة YOLOv8 وYOLOv9 لكشف استخدام الهاتف في المركبات مع تفسير SHAP، وتحليل متعدد الشبكات الالتفافية لكشف سرطان الرئة.",de:"YOLOv8 vs. YOLOv9 zur Erkennung von Handynutzung im Fahrzeug mit SHAP-Erklärungen sowie Multi-CNN-Analyse zur Lungenkrebserkennung.",ko:"차량 내 휴대폰 사용 탐지를 위한 YOLOv8 대 YOLOv9 비교(SHAP 설명 포함)와 폐암 탐지를 위한 다중 CNN 분석입니다.",zh:"比较 YOLOv8 与 YOLOv9 检测车内使用手机的效果并用 SHAP 解释，以及用于肺癌检测的多 CNN 分析。"},tags:["YOLO","CNN","SHAP"]},
+{k:{en:"Research · NLP",ur:"تحقیق · NLP",ar:"بحث · معالجة اللغة",de:"Forschung · NLP",ko:"연구 · NLP",zh:"科研 · NLP"},
+ t:{en:"Job category classification",ur:"ملازمت کے زمرے کی درجہ بندی",ar:"تصنيف فئات الوظائف",de:"Klassifikation von Jobkategorien",ko:"직무 분류",zh:"职位类别分类"},
+ d:{en:"Compared classical ML, RNN/LSTM/GRU and BERT models; Random Forest and BERT Large reached 0.85 accuracy.",ur:"کلاسیکل ML، RNN/LSTM/GRU اور BERT ماڈلز کا موازنہ؛ Random Forest اور BERT Large نے 0.85 درستگی حاصل کی۔",ar:"مقارنة بين نماذج تعلم الآلة التقليدية وRNN/LSTM/GRU وBERT؛ حقق Random Forest وBERT Large دقة 0.85.",de:"Vergleich klassischer ML-, RNN/LSTM/GRU- und BERT-Modelle; Random Forest und BERT Large erreichten 0,85 Genauigkeit.",ko:"고전적 ML, RNN/LSTM/GRU, BERT 모델을 비교했으며 Random Forest와 BERT Large가 정확도 0.85를 달성했습니다.",zh:"比较了传统机器学习、RNN/LSTM/GRU 与 BERT 模型；Random Forest 和 BERT Large 准确率达 0.85。"},tags:["BERT","LSTM","Python"]},
+{k:{en:"Industry · Generative AI",ur:"صنعت · جنریٹو اے آئی",ar:"صناعة · الذكاء الاصطناعي التوليدي",de:"Industrie · Generative KI",ko:"산업 · 생성형 AI",zh:"业界 · 生成式 AI"},
+ t:{en:"Reimagine: AI vehicle photos",ur:"ری امیجن: اے آئی گاڑیوں کی تصاویر",ar:"Reimagine: صور المركبات بالذكاء الاصطناعي",de:"Reimagine: KI-Fahrzeugfotos",ko:"Reimagine: AI 차량 사진",zh:"Reimagine：AI 车辆图片"},
+ d:{en:"A dealership app that turns a 31-photo vehicle shoot into studio images with the dealer's own background, using Gemini and SAM models. I tested that the car's identity, rims, glass and number plate stay intact and that every image in a set is consistent.",
+ ur:"ڈیلرشپ ایپ جو Gemini اور SAM ماڈلز کے ذریعے گاڑی کی 31 تصاویر کو ڈیلر کے اپنے بیک گراؤنڈ والی اسٹوڈیو تصاویر میں بدلتی ہے۔ میں نے جانچا کہ گاڑی کی شناخت، رمز، شیشے اور نمبر پلیٹ برقرار رہیں اور ہر سیٹ کی تمام تصاویر یکساں ہوں۔",
+ ar:"تطبيق لمعارض السيارات يحوّل جلسة تصوير من 31 صورة إلى صور استوديو بخلفية المعرض نفسه باستخدام نماذج Gemini وSAM. اختبرت بقاء هوية السيارة والجنوط والزجاج ولوحة الأرقام سليمة، وتناسق جميع صور المجموعة.",
+ de:"Eine Händler-App, die mit Gemini- und SAM-Modellen aus 31 Fahrzeugfotos Studiobilder mit dem Hintergrund des Händlers macht. Ich habe geprüft, dass Fahrzeugidentität, Felgen, Scheiben und Kennzeichen unverändert bleiben und alle Bilder eines Satzes einheitlich sind.",
+ ko:"Gemini와 SAM 모델로 차량 사진 31장을 딜러 고유 배경의 스튜디오 이미지로 바꾸는 딜러용 앱입니다. 차량의 정체성, 휠, 유리, 번호판이 그대로 유지되고 한 세트의 모든 이미지가 일관되는지 테스트했습니다.",
+ zh:"一款经销商应用，借助 Gemini 和 SAM 模型将 31 张车辆照片转换为带有经销商专属背景的影棚图片。我负责测试车辆外观、轮毂、玻璃和车牌保持不变，并确保同一组图片风格一致。"},tags:["Gemini","SAM","Image AI","Mobile"]},
+{k:{en:"Industry · Computer vision",ur:"صنعت · کمپیوٹر وژن",ar:"صناعة · الرؤية الحاسوبية",de:"Industrie · Computer Vision",ko:"산업 · 컴퓨터 비전",zh:"业界 · 计算机视觉"},
+ t:{en:"Vehicle damage detection",ur:"گاڑی کے نقصان کی شناخت",ar:"كشف أضرار المركبات",de:"Erkennung von Fahrzeugschäden",ko:"차량 손상 탐지",zh:"车辆损伤检测"},
+ d:{en:"AI that finds and outlines dents, scratches and broken parts in vehicle photos, using Gemini and SAM models. I checked detection accuracy against labelled images and how results held up across angles and lighting.",
+ ur:"اے آئی جو Gemini اور SAM ماڈلز کے ذریعے گاڑی کی تصاویر میں ڈینٹس، خراشیں اور ٹوٹے پرزے تلاش کر کے نشان زد کرتی ہے۔ میں نے لیبل شدہ تصاویر کے مقابلے میں شناخت کی درستگی اور مختلف زاویوں اور روشنی میں نتائج کی پائیداری جانچی۔",
+ ar:"ذكاء اصطناعي يكتشف الانبعاجات والخدوش والأجزاء المكسورة في صور المركبات ويحدد موقعها باستخدام نماذج Gemini وSAM. تحققت من دقة الكشف مقارنة بصور موسومة ومن ثبات النتائج مع اختلاف الزوايا والإضاءة.",
+ de:"KI, die mit Gemini- und SAM-Modellen Dellen, Kratzer und beschädigte Teile auf Fahrzeugfotos findet und markiert. Ich habe die Erkennungsgenauigkeit an gelabelten Bildern geprüft und wie stabil die Ergebnisse bei verschiedenen Winkeln und Lichtverhältnissen sind.",
+ ko:"Gemini와 SAM 모델로 차량 사진에서 찌그러짐, 긁힘, 파손 부위를 찾아 윤곽을 표시하는 AI입니다. 라벨링된 이미지 대비 탐지 정확도와 각도·조명 변화에 따른 결과의 안정성을 검증했습니다.",
+ zh:"借助 Gemini 和 SAM 模型在车辆照片中识别并标出凹陷、划痕和破损部件的 AI。我对照标注图片检验检测准确率，并测试不同角度和光照下结果的稳定性。"},tags:["Gemini","SAM","Segmentation","AI evaluation"]},
+{k:{en:"Industry · InsurTech",ur:"صنعت · انشورٹیک",ar:"صناعة · تقنية التأمين",de:"Industrie · InsurTech",ko:"산업 · 인슈어테크",zh:"业界 · 保险科技"},
+ t:{en:"Jubilee Insurance platform",ur:"جوبلی انشورنس پلیٹ فارم",ar:"منصة Jubilee Insurance",de:"Jubilee-Insurance-Plattform",ko:"Jubilee Insurance 플랫폼",zh:"Jubilee Insurance 平台"},
+ d:{en:"End-to-end quality for an insurance platform: API and UI automation, SQL checks on policy and payment data, and security testing.",ur:"انشورنس پلیٹ فارم کے لیے مکمل معیار: API اور UI آٹومیشن، پالیسی اور ادائیگی کے ڈیٹا کی SQL جانچ، اور سیکیورٹی ٹیسٹنگ۔",ar:"جودة شاملة لمنصة تأمين: أتمتة API وواجهة المستخدم، وفحوص SQL لبيانات الوثائق والمدفوعات، واختبارات أمنية.",de:"Durchgängige Qualitätssicherung einer Versicherungsplattform: API- und UI-Automatisierung, SQL-Prüfungen von Policen- und Zahlungsdaten, Sicherheitstests.",ko:"보험 플랫폼의 엔드투엔드 품질: API·UI 자동화, 보험·결제 데이터 SQL 검증, 보안 테스트.",zh:"保险平台端到端质量保障：API 与 UI 自动化、保单与支付数据的 SQL 校验，以及安全测试。"},tags:["Playwright","Postman","SQL","OWASP ZAP"]},
+{k:{en:"Industry · HR tech",ur:"صنعت · ایچ آر ٹیک",ar:"صناعة · تقنية الموارد البشرية",de:"Industrie · HR-Tech",ko:"산업 · HR 테크",zh:"业界 · 人力资源科技"},
+ t:{en:"TalentVista and HelloFriday",ur:"ٹیلنٹ وسٹا اور ہیلو فرائیڈے",ar:"TalentVista وHelloFriday",de:"TalentVista und HelloFriday",ko:"TalentVista 및 HelloFriday",zh:"TalentVista 与 HelloFriday"},
+ d:{en:"Tested an AI CV recommender system and an HR platform, including evaluation of recommendation quality.",ur:"اے آئی پر مبنی سی وی ریکمنڈر سسٹم اور ایک ایچ آر پلیٹ فارم کی جانچ، بشمول سفارشات کے معیار کی پرکھ۔",ar:"اختبار نظام ذكاء اصطناعي لترشيح السير الذاتية ومنصة للموارد البشرية، بما في ذلك تقييم جودة الترشيحات.",de:"Tests eines KI-gestützten Lebenslauf-Empfehlungssystems und einer HR-Plattform, inklusive Bewertung der Empfehlungsqualität.",ko:"AI 이력서 추천 시스템과 HR 플랫폼을 테스트하고 추천 품질을 평가했습니다.",zh:"测试了 AI 简历推荐系统和人力资源平台，包括推荐质量评估。"},tags:["AI evaluation","Cypress","API"]},
+{k:{en:"Industry · IT",ur:"صنعت · آئی ٹی",ar:"صناعة · تقنية المعلومات",de:"Industrie · IT",ko:"산업 · IT",zh:"业界 · IT"},
+ t:{en:"Unduit IT asset management",ur:"انڈوئٹ آئی ٹی اثاثہ جات مینجمنٹ",ar:"نظام Unduit لإدارة أصول تقنية المعلومات",de:"Unduit IT-Asset-Management",ko:"Unduit IT 자산 관리",zh:"Unduit IT 资产管理"},
+ d:{en:"Web and mobile automation for an IT asset management system used to track company devices.",ur:"کمپنی کے آلات کا ریکارڈ رکھنے والے آئی ٹی اثاثہ جات مینجمنٹ سسٹم کے لیے ویب اور موبائل آٹومیشن۔",ar:"أتمتة اختبارات الويب والجوال لنظام إدارة أصول تقنية المعلومات يُستخدم لتتبع أجهزة الشركات.",de:"Web- und Mobile-Automatisierung für ein IT-Asset-Management-System zur Verwaltung von Firmengeräten.",ko:"회사 기기를 관리하는 IT 자산 관리 시스템의 웹·모바일 자동화.",zh:"为跟踪公司设备的 IT 资产管理系统实现 Web 与移动端自动化测试。"},tags:["Selenium","Appium","Cypress"]}
+];
+
+const SKILLS=[
+{t:{en:"Machine learning",ur:"مشین لرننگ",ar:"تعلم الآلة",de:"Maschinelles Lernen",ko:"머신러닝",zh:"机器学习"},c:["Deep learning","Transformers","CNNs","YOLO","NLP","Federated learning","SHAP / XAI","Gemini","SAM"]},
+{t:{en:"AI evaluation and security",ur:"اے آئی جانچ اور سیکیورٹی",ar:"تقييم وأمن الذكاء الاصطناعي",de:"KI-Evaluation und Sicherheit",ko:"AI 평가 및 보안",zh:"AI 评估与安全"},c:["LLM evaluation","Golden datasets","Prompt injection","OWASP Top 10","Burp Suite","OWASP ZAP"]},
+{t:{en:"Programming",ur:"پروگرامنگ",ar:"البرمجة",de:"Programmierung",ko:"프로그래밍",zh:"编程"},c:["Python","SQL","TypeScript","JavaScript","Java"]},
+{t:{en:"Testing and DevOps",ur:"ٹیسٹنگ اور ڈیو اوپس",ar:"الاختبار وDevOps",de:"Testing und DevOps",ko:"테스트 및 DevOps",zh:"测试与 DevOps"},c:["Playwright","Selenium","Cypress","Appium","Postman","JMeter","GitHub Actions","Jenkins"]}
+];
+
+const EDU=[
+{g:"3.86",d:{en:"MPhil, Data Science",ur:"ایم فل، ڈیٹا سائنس",ar:"ماجستير الفلسفة في علم البيانات",de:"MPhil Data Science",ko:"데이터 사이언스 석사 (MPhil)",zh:"数据科学硕士 (MPhil)"},s:"NCBA&E, Lahore · 2025 – 2027",n:{en:"Thesis: Attention-Driven Transformer and SHAP-Based Explainable Intrusion Detection System. Supervisor: Dr. Fahad Ahmed.",ur:"مقالہ: اٹینشن پر مبنی ٹرانسفارمر اور SHAP کے ذریعے قابلِ وضاحت انٹروژن ڈیٹیکشن سسٹم۔ نگران: ڈاکٹر فہد احمد۔",ar:"الأطروحة: نظام قابل للتفسير لكشف التسلل قائم على المحوّلات وSHAP. المشرف: د. فهد أحمد.",de:"Abschlussarbeit: Erklärbares Intrusion-Detection-System mit Attention-Transformer und SHAP. Betreuer: Dr. Fahad Ahmed.",ko:"논문: 어텐션 기반 트랜스포머와 SHAP 기반 설명 가능 침입 탐지 시스템. 지도교수: Fahad Ahmed 박사.",zh:"论文：基于注意力 Transformer 与 SHAP 的可解释入侵检测系统。导师：Fahad Ahmed 博士。"}},
+{g:"3.56",d:{en:"BS, Telecommunication Systems",ur:"بی ایس، ٹیلی کمیونیکیشن سسٹمز",ar:"بكالوريوس أنظمة الاتصالات",de:"BS Telekommunikationssysteme",ko:"통신 시스템 학사",zh:"通信系统学士"},s:"Bahauddin Zakariya University, Multan · 2017 – 2021",n:null}
+];
+
+const AW=[
+{en:"Best Paper Award, ICDSG 2026 (INABIMS & IEEE Indonesia Section)",ur:"بہترین مقالہ ایوارڈ، ICDSG 2026 (INABIMS اور IEEE انڈونیشیا سیکشن)",ar:"جائزة أفضل ورقة بحثية، ICDSG 2026 (INABIMS وقسم IEEE إندونيسيا)",de:"Best Paper Award, ICDSG 2026 (INABIMS & IEEE Indonesia Section)",ko:"최우수 논문상, ICDSG 2026 (INABIMS 및 IEEE 인도네시아 섹션)",zh:"最佳论文奖，ICDSG 2026（INABIMS 与 IEEE 印度尼西亚分会）",y:"2026"},
+{en:"Paper presenter, ICDSG 2026",ur:"مقالہ پیش کنندہ، ICDSG 2026",ar:"مقدّم ورقة بحثية، ICDSG 2026",de:"Vortragender, ICDSG 2026",ko:"논문 발표자, ICDSG 2026",zh:"论文报告人，ICDSG 2026",y:"2026"},
+{en:"English Access Microscholarship Program, U.S. Department of State",ur:"انگلش ایکسس مائیکرو اسکالرشپ پروگرام، امریکی محکمۂ خارجہ",ar:"برنامج منحة English Access، وزارة الخارجية الأمريكية",de:"English Access Microscholarship Program, US-Außenministerium",ko:"English Access 마이크로 장학 프로그램, 미국 국무부",zh:"English Access 微型奖学金项目，美国国务院",y:"2021–2023"},
+{en:"Generative AI Literacy – Simplilearn",y:"2026"},{en:"Playwright and TypeScript Essentials – CodeSignal",y:"2026"},{en:"Agile Scrum – Simplilearn",y:"2026"},{en:"Data Analysis Using Python – IBM",y:"2025"},{en:"Selenium with Java; Performance Testing",y:"2023"}
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+let lang="en",filter="all";
+const pick=o=>o?(o[lang]||o.en):"";
+
+function render(){
+  const t=T[lang];
+  document.documentElement.lang=lang;
+  document.documentElement.dir=(lang==="ur"||lang==="ar")?"rtl":"ltr";
+  document.querySelectorAll("[data-t]").forEach(e=>{if(t[e.dataset.t]!=null)e.textContent=t[e.dataset.t]});
+  document.querySelectorAll("[data-th]").forEach(e=>{e.innerHTML=t[e.dataset.th]});
+  $("checks").innerHTML=t.checks.map((c,i)=>`<div class="check" style="animation-delay:${i*90}ms"><span class="ok">✓</span><span class="tx">${esc(c)}</span><span class="ms">${[12,8,21,15,9,4][i]}ms</span></div>`).join("");
+  $("passCount").textContent=`${t.checks.length} ${t.passed}`;
+  $("ints").innerHTML=t.ints.map(x=>`<li>${esc(x)}</li>`).join("");
+  const F=[["all",t.fAll],["J",t.fJ],["C",t.fC],["R",t.fR]];
+  $("filt").innerHTML=F.map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${k===filter}">${esc(l)} <span class="ltr">${k==="all"?PUBS.length:PUBS.filter(p=>p.k===k).length}</span></button>`).join("");
+  const kl={J:t.kJ,C:t.kC,R:t.kR};
+  $("pubs").innerHTML=PUBS.filter(p=>filter==="all"||p.k===filter).map(p=>`<li class="pub"><div class="y ltr">${p.y}<small>${esc(kl[p.k])}</small></div><div><div class="ti">${esc(p.ti)}</div><div class="au">${p.au}</div><div class="ve">${esc(p.ve)}</div>${p.award?`<span class="tag award">★ ${esc(t.best)}</span>`:""}${p.k==="R"?`<span class="tag rev">${esc(t.kR)}</span>`:""}${p.doi?`<a class="doi ltr" href="https://doi.org/${p.doi}" target="_blank" rel="noopener">DOI ${p.doi} ↗</a>`:""}</div></li>`).join("");
+  $("jobs").innerHTML=JOBS.map(j=>`<li class="job${j.cur?" cur":""}"><div><div class="when"><span class="ltr">${j.from}</span> – ${j.to?`<span class="ltr">${j.to}</span>`:esc(t.present)}</div><span class="kind">${esc(t[j.kind])}</span></div><div><h3>${esc(pick(j.role))}</h3><div class="org">${esc(j.org)}</div><p>${esc(pick(j.d))}</p></div></li>`).join("");
+  $("projs").innerHTML=PROJ.map(p=>`<article class="card"><span class="k">${esc(pick(p.k))}</span><h3>${esc(pick(p.t))}</h3><p>${esc(pick(p.d))}</p><div class="chips">${p.tags.map(x=>`<span>${esc(x)}</span>`).join("")}</div></article>`).join("");
+  $("skills-g").innerHTML=SKILLS.map(s=>`<div class="skg"><h3>${esc(pick(s.t))}</h3><div class="chips">${s.c.map(x=>`<span>${esc(x)}</span>`).join("")}</div></div>`).join("");
+  $("edu").innerHTML=EDU.map(e=>`<div class="ed"><div class="g ltr">${e.g}<small style="font-size:15px;color:var(--mute);font-weight:500"> / 4.00</small></div><h3>${esc(pick(e.d))}</h3><div class="s ltr" style="text-align:start">${esc(e.s)}</div>${e.n?`<p>${esc(pick(e.n))}</p>`:""}</div>`).join("");
+  $("awards").innerHTML=AW.map(a=>`<li>${esc(pick(a))} <small class="ltr">· ${a.y}</small></li>`).join("");
+  $("langSel").value=lang;
+}
+
+$("filt").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;filter=b.dataset.f;render()});
+$("langSel").addEventListener("change",e=>{lang=e.target.value;try{localStorage.setItem("hs-lang",lang)}catch(_){}render()});
+$("copyBtn").addEventListener("click",async()=>{const b=$("copyBtn");try{await navigator.clipboard.writeText("hamzasaleemsepra786@gmail.com");b.textContent=T[lang].copied}catch(_){b.textContent="hamzasaleemsepra786@gmail.com"}setTimeout(()=>{b.textContent=T[lang].copy},2200)});
+
+let saved=null;try{saved=localStorage.getItem("hs-lang")}catch(_){}
+const nav=(navigator.language||"en").slice(0,2);
+lang=T[saved]?saved:(T[nav]?nav:"en");
+render();
+}
+</script>
+</body>
+</html>
