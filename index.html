@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hamza Saleem Portfolio</title>
-<meta name="claude:search" content="A professional personal portfolio website for an AI reliability researcher and senior software test engineer. Visitors read the profile, publications, experience, projects, skills and contact details, and can switch the whole page between six languages including right-to-left scripts. It looks like a clean ruled research report with a dark test-run panel showing career milestones as passing checks. Also known as a CV website, academic homepage or personal resume site.">
+<meta name="claude:search" content="A professional personal portfolio website for an AI reliability researcher and senior software test engineer. Visitors read the profile, publications, experience, projects, skills and contact details, and can switch the whole page between eleven languages including right-to-left scripts. It looks like a clean ruled research report with a dark test-run panel showing career milestones as passing checks. Also known as a CV website, academic homepage or personal resume site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Sans+KR:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
@@ -67,6 +67,11 @@ select:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(
         <option value="ur">اردو</option>
         <option value="ar">العربية</option>
         <option value="de">Deutsch</option>
+        <option value="fr">Français</option>
+        <option value="it">Italiano</option>
+        <option value="es">Español</option>
+        <option value="nl">Nederlands</option>
+        <option value="sv">Svenska</option>
         <option value="ko">한국어</option>
         <option value="zh">中文</option>
       </select>
@@ -305,6 +310,174 @@ footer{padding:20px max(5vw,16px);font-size:14px;color:var(--mute);text-align:ce
 <footer><span data-t="foot"></span> · <span class="ltr">© 2026 Hamza Saleem</span></footer>
 
 <script>
+window.EU={
+it:{ui:{name:"Hamza Saleem",nAbout:"Chi sono",nPubs:"Pubblicazioni",nExp:"Esperienza",nProj:"Progetti",nSkills:"Competenze",nContact:"Contatti",langLabel:"Lingua",
+role:"Senior SDET e <b>ricercatore in affidabilità dell'IA</b>",
+intro:"Testo, misuro e spiego i sistemi di IA perché ci si possa fidare di loro. Unisco cinque anni di automazione dei test nell'industria alla ricerca su agenti LLM, IA spiegabile e sicurezza dell'IA.",
+bEmail:"Scrivimi",s1:"Media MPhil (su 4,00)",s2:"Articoli scientifici",s3:"Anni nell'industria",s4:"Best Paper Award, ICDSG",
+seek:"Cerco un dottorato interamente finanziato (autunno 2027) in IA affidabile e spiegabile; disponibile anche per ruoli da remoto come SDET o nella qualità dell'IA.",
+checks:["MPhil in Data Science, media 3,86 / 4,00","Best Paper Award, ICDSG 2026 (IEEE Indonesia Section)","9 articoli: 5 accettati, 4 in revisione","Oltre 5 anni di test su sistemi web, mobile, API e IA","Valutazione degli output LLM e test di prompt injection","Disponibile per un dottorato finanziato e lavoro da remoto"],passed:"superati",
+hAbout:"Chi sono",
+a1:"Studio come rendere affidabili i sistemi di IA: come misurare, spiegare e testare l'affidabilità e la sicurezza degli agenti basati su LLM e dei modelli di deep learning.",
+a2:"Frequento l'MPhil in Data Science presso NCBA&E a Lahore. La mia tesi, con il Dr. Fahad Ahmed come relatore, sviluppa un sistema spiegabile di rilevamento delle intrusioni basato su transformer con attenzione e SHAP per traffico di rete sbilanciato.",
+a3:"Nell'industria lavoro come Senior SDET. Valuto gli output degli LLM con golden dataset, testo la prompt injection, verifico i dati finanziari con SQL e costruisco quality gate in CI che bloccano i rilasci difettosi.",
+hInt:"Interessi di ricerca",ints:["Affidabilità e test di sistemi di IA basati su LLM e agentici","Intelligenza artificiale spiegabile (XAI)","IA per la cybersicurezza e il rilevamento delle intrusioni","Apprendimento federato","Deep learning e transformer","Ingegneria del software per l'IA"],
+hPubs:"Pubblicazioni",fAll:"Tutte",fJ:"Rivista",fC:"Conferenza",fR:"In revisione",kJ:"Rivista",kC:"Conferenza",kR:"In revisione",best:"Best Paper Award",
+hExp:"Esperienza",present:"oggi",kInd:"Industria",kRes:"Ricerca",
+hProj:"Progetti selezionati",hSkills:"Competenze",hEdu:"Formazione",hAw:"Premi e certificazioni",
+hContact:"Lavoriamo insieme",cText:"Sono felice di ricevere messaggi da docenti riguardo a posizioni di dottorato finanziate e da team che cercano qualcuno per testare e valutare prodotti di IA.",copy:"Copia l'indirizzo email",copied:"Email copiata",lEmail:"Email",lPhone:"Telefono / WhatsApp",lLoc:"Località",loc:"Lahore, Pakistan",foot:"Un curriculum sempre aggiornato"},
+jobs:[["Senior SQA Engineer (SDET)","Guido la strategia e l'automazione dei test su API, integrazione e interfaccia, eseguite come quality gate in CI con GitHub Actions e Jenkins. Verifico l'integrità dei dati finanziari con riconciliazioni SQL e testo il controllo degli accessi con Burp Suite e OWASP ZAP."],
+["Ricerca per la tesi MPhil","Progetto un sistema di rilevamento delle intrusioni basato su transformer con attenzione per traffico fortemente sbilanciato, con spiegazioni SHAP che mostrano agli analisti perché è scattato ogni allarme. Relatore: Dr. Fahad Ahmed."],
+["Senior SQA Engineer","Ho valutato la qualità degli output di IA e LLM con golden dataset e asserzioni basate su tolleranze, testato prompt injection e sanificazione degli input e progettato strategie di test per pipeline di ML, incluse analisi di bias e accuratezza."],
+["SQA Engineer","Ho realizzato framework di automazione web e mobile con Cypress, Selenium e Appium e validato pipeline di ML per riproducibilità e integrità dei dati."]],
+proj:[["Ricerca · Best Paper","Framework di affidabilità per IA agentica","Un framework multidimensionale che valuta l'affidabilità dei sistemi di IA agentici e ne rende spiegabile la valutazione."],
+["Ricerca · Tesi","Rilevamento spiegabile delle intrusioni","Modelli transformer e SHAP per traffico sbilanciato, più un framework DDoS su CICIDS2017 attento alle fughe di dati e verificato con accordo tra modelli e ablazione delle feature."],
+["Ricerca","IA federata spiegabile","Modelli spiegabili e rispettosi della privacy per veicoli elettrici connessi e smart grid basate su energie rinnovabili."],
+["Ricerca","Deep learning per visione e medicina","YOLOv8 contro YOLOv9 per rilevare l'uso del telefono alla guida, spiegato con SHAP, e analisi multi-CNN per il rilevamento del cancro ai polmoni."],
+["Ricerca · NLP","Classificazione delle categorie di lavoro","Confronto tra ML classico, RNN/LSTM/GRU e BERT; Random Forest e BERT Large hanno raggiunto un'accuratezza di 0,85."],
+["Industria · IA generativa","Reimagine: foto di veicoli con IA","Un'app per concessionari che trasforma 31 foto di un veicolo in immagini da studio con lo sfondo del concessionario, usando modelli Gemini e SAM. Ho verificato che identità dell'auto, cerchi, vetri e targa restino intatti e che ogni serie sia coerente."],
+["Industria · Computer vision","Rilevamento dei danni ai veicoli","IA che individua e delimita ammaccature, graffi e parti rotte nelle foto dei veicoli, usando modelli Gemini e SAM. Ho verificato l'accuratezza su immagini etichettate e la stabilità dei risultati con angolazioni e luci diverse."],
+["Industria · InsurTech","Piattaforma Jubilee Insurance","Qualità end-to-end per una piattaforma assicurativa: automazione API e interfaccia, controlli SQL su dati di polizze e pagamenti, test di sicurezza."],
+["Industria · HR tech","TalentVista e HelloFriday","Test di un sistema di raccomandazione di CV basato su IA e di una piattaforma HR, inclusa la valutazione della qualità delle raccomandazioni."],
+["Industria · IT","Gestione asset IT di Unduit","Automazione web e mobile per un sistema di gestione degli asset IT usato per tracciare i dispositivi aziendali."]],
+skills:["Machine learning","Valutazione e sicurezza dell'IA","Programmazione","Testing e DevOps"],
+edu:[["MPhil in Data Science","Tesi: sistema spiegabile di rilevamento delle intrusioni basato su transformer con attenzione e SHAP. Relatore: Dr. Fahad Ahmed."],["Laurea in Sistemi di telecomunicazione"]],
+aw:["Best Paper Award, ICDSG 2026 (INABIMS & IEEE Indonesia Section)","Relatore dell'articolo, ICDSG 2026","English Access Microscholarship Program, Dipartimento di Stato USA"]},
+
+fr:{ui:{name:"Hamza Saleem",nAbout:"À propos",nPubs:"Publications",nExp:"Expérience",nProj:"Projets",nSkills:"Compétences",nContact:"Contact",langLabel:"Langue",
+role:"Senior SDET et <b>chercheur en fiabilité de l'IA</b>",
+intro:"Je teste, mesure et explique les systèmes d'IA pour qu'on puisse leur faire confiance. J'associe cinq ans d'automatisation des tests en entreprise à des recherches sur les agents LLM, l'IA explicable et la sécurité de l'IA.",
+bEmail:"M'écrire",s1:"Moyenne MPhil (sur 4,00)",s2:"Articles de recherche",s3:"Années en entreprise",s4:"Best Paper Award, ICDSG",
+seek:"Je recherche un doctorat entièrement financé (automne 2027) en IA fiable et explicable, et suis ouvert aux postes à distance de SDET ou en qualité de l'IA.",
+checks:["MPhil en science des données, moyenne 3,86 / 4,00","Best Paper Award, ICDSG 2026 (section IEEE Indonésie)","9 articles : 5 acceptés, 4 en évaluation","Plus de 5 ans de tests web, mobile, API et IA","Évaluation des sorties de LLM et tests d'injection de prompt","Disponible pour un doctorat financé et le travail à distance"],passed:"réussis",
+hAbout:"À propos de moi",
+a1:"J'étudie comment rendre les systèmes d'IA dignes de confiance : comment mesurer, expliquer et tester la fiabilité et la sécurité des agents fondés sur des LLM et des modèles d'apprentissage profond.",
+a2:"Je suis en MPhil de science des données au NCBA&E à Lahore. Ma thèse, dirigée par le Dr Fahad Ahmed, développe un système explicable de détection d'intrusions fondé sur un transformer à attention et sur SHAP pour un trafic déséquilibré.",
+a3:"En entreprise, je suis Senior SDET. J'évalue les sorties des LLM avec des jeux de données de référence, je teste l'injection de prompt, je vérifie les données financières en SQL et je construis des barrières qualité en CI qui bloquent les versions défectueuses.",
+hInt:"Intérêts de recherche",ints:["Fiabilité et test des systèmes d'IA agentiques et fondés sur des LLM","Intelligence artificielle explicable (XAI)","IA pour la cybersécurité et la détection d'intrusions","Apprentissage fédéré","Apprentissage profond et transformers","Génie logiciel pour l'IA"],
+hPubs:"Publications",fAll:"Toutes",fJ:"Revue",fC:"Conférence",fR:"En évaluation",kJ:"Revue",kC:"Conférence",kR:"En évaluation",best:"Best Paper Award",
+hExp:"Expérience",present:"aujourd'hui",kInd:"Entreprise",kRes:"Recherche",
+hProj:"Projets choisis",hSkills:"Compétences",hEdu:"Formation",hAw:"Prix et certifications",
+hContact:"Travaillons ensemble",cText:"Je serais ravi d'échanger avec des professeurs au sujet de doctorats financés, et avec des équipes qui ont besoin de quelqu'un pour tester et évaluer des produits d'IA.",copy:"Copier l'adresse e-mail",copied:"E-mail copié",lEmail:"E-mail",lPhone:"Téléphone / WhatsApp",lLoc:"Lieu",loc:"Lahore, Pakistan",foot:"Un CV vivant"},
+jobs:[["Senior SQA Engineer (SDET)","Je pilote la stratégie et l'automatisation des tests sur les couches API, intégration et interface, exécutées comme barrières qualité en CI avec GitHub Actions et Jenkins. Je vérifie l'intégrité des données financières par rapprochement SQL et teste le contrôle d'accès avec Burp Suite et OWASP ZAP."],
+["Recherche de thèse MPhil","Conception d'un système de détection d'intrusions fondé sur un transformer à attention pour un trafic très déséquilibré, avec des explications SHAP qui montrent aux analystes pourquoi chaque alerte a été déclenchée. Directeur : Dr Fahad Ahmed."],
+["Senior SQA Engineer","J'ai évalué la qualité des sorties d'IA et de LLM avec des jeux de référence et des assertions à tolérance, testé l'injection de prompt et l'assainissement des entrées, et conçu des stratégies de test pour des pipelines de ML, avec analyse des biais et de la précision."],
+["SQA Engineer","J'ai construit des frameworks d'automatisation web et mobile avec Cypress, Selenium et Appium, et validé la reproductibilité et l'intégrité des données de pipelines de ML."]],
+proj:[["Recherche · Best Paper","Cadre de fiabilité pour l'IA agentique","Un cadre multidimensionnel qui évalue la fiabilité des systèmes d'IA agentiques et rend leur évaluation explicable."],
+["Recherche · Thèse","Détection d'intrusions explicable","Modèles transformer et SHAP pour un trafic déséquilibré, et un cadre de détection DDoS sur CICIDS2017 attentif aux fuites de données, validé par accord entre modèles et ablation de variables."],
+["Recherche","IA fédérée explicable","Des modèles explicables et respectueux de la vie privée pour les véhicules électriques connectés et les réseaux intelligents à énergies renouvelables."],
+["Recherche","Apprentissage profond pour la vision et la médecine","YOLOv8 contre YOLOv9 pour détecter l'usage du téléphone au volant, expliqué avec SHAP, et analyse multi-CNN pour la détection du cancer du poumon."],
+["Recherche · NLP","Classification des catégories d'emploi","Comparaison du ML classique, des RNN/LSTM/GRU et de BERT ; Random Forest et BERT Large atteignent une précision de 0,85."],
+["Entreprise · IA générative","Reimagine : photos de véhicules par IA","Une application pour concessionnaires qui transforme 31 photos d'un véhicule en images de studio sur le fond du concessionnaire, avec des modèles Gemini et SAM. J'ai vérifié que l'identité du véhicule, les jantes, les vitres et la plaque restent intactes et que chaque série est homogène."],
+["Entreprise · Vision par ordinateur","Détection des dommages sur véhicules","Une IA qui repère et délimite bosses, rayures et pièces cassées sur des photos de véhicules, avec des modèles Gemini et SAM. J'ai vérifié la précision sur des images annotées et la stabilité des résultats selon l'angle et la lumière."],
+["Entreprise · Assurtech","Plateforme Jubilee Insurance","Qualité de bout en bout pour une plateforme d'assurance : automatisation API et interface, contrôles SQL des données de contrats et de paiements, tests de sécurité."],
+["Entreprise · RH","TalentVista et HelloFriday","Tests d'un système d'IA de recommandation de CV et d'une plateforme RH, y compris l'évaluation de la qualité des recommandations."],
+["Entreprise · IT","Gestion des actifs IT d'Unduit","Automatisation web et mobile pour un système de gestion des actifs informatiques servant à suivre les appareils de l'entreprise."]],
+skills:["Apprentissage automatique","Évaluation et sécurité de l'IA","Programmation","Tests et DevOps"],
+edu:[["MPhil en science des données","Thèse : système explicable de détection d'intrusions fondé sur un transformer à attention et SHAP. Directeur : Dr Fahad Ahmed."],["Licence en systèmes de télécommunication"]],
+aw:["Best Paper Award, ICDSG 2026 (INABIMS et section IEEE Indonésie)","Présentateur d'article, ICDSG 2026","English Access Microscholarship Program, Département d'État américain"]},
+
+es:{ui:{name:"Hamza Saleem",nAbout:"Sobre mí",nPubs:"Publicaciones",nExp:"Experiencia",nProj:"Proyectos",nSkills:"Habilidades",nContact:"Contacto",langLabel:"Idioma",
+role:"Senior SDET e <b>investigador en fiabilidad de la IA</b>",
+intro:"Pruebo, mido y explico sistemas de IA para que se pueda confiar en ellos. Combino cinco años de automatización de pruebas en la industria con investigación sobre agentes LLM, IA explicable y seguridad de la IA.",
+bEmail:"Escríbeme",s1:"Nota media del MPhil (sobre 4,00)",s2:"Artículos de investigación",s3:"Años en la industria",s4:"Best Paper Award, ICDSG",
+seek:"Busco un doctorado totalmente financiado (otoño de 2027) en IA fiable y explicable, y estoy abierto a puestos remotos de SDET o calidad de IA.",
+checks:["MPhil en Ciencia de Datos, nota 3,86 / 4,00","Best Paper Award, ICDSG 2026 (sección IEEE Indonesia)","9 artículos: 5 aceptados, 4 en revisión","Más de 5 años probando sistemas web, móviles, API e IA","Evaluación de respuestas de LLM y pruebas de inyección de prompts","Disponible para un doctorado financiado y trabajo remoto"],passed:"superadas",
+hAbout:"Sobre mí",
+a1:"Investigo cómo hacer que los sistemas de IA sean dignos de confianza: cómo medir, explicar y probar la fiabilidad y la seguridad de agentes basados en LLM y de modelos de aprendizaje profundo.",
+a2:"Curso el MPhil en Ciencia de Datos en NCBA&E, Lahore. Mi tesis, dirigida por el Dr. Fahad Ahmed, desarrolla un sistema explicable de detección de intrusiones basado en un transformer con atención y en SHAP para tráfico desequilibrado.",
+a3:"En la industria trabajo como Senior SDET. Evalúo las respuestas de LLM con conjuntos de referencia, pruebo la inyección de prompts, verifico datos financieros con SQL y construyo controles de calidad en CI que bloquean versiones defectuosas.",
+hInt:"Intereses de investigación",ints:["Fiabilidad y pruebas de sistemas de IA agénticos y basados en LLM","Inteligencia artificial explicable (XAI)","IA para ciberseguridad y detección de intrusiones","Aprendizaje federado","Aprendizaje profundo y transformers","Ingeniería de software para IA"],
+hPubs:"Publicaciones",fAll:"Todas",fJ:"Revista",fC:"Congreso",fR:"En revisión",kJ:"Revista",kC:"Congreso",kR:"En revisión",best:"Best Paper Award",
+hExp:"Experiencia",present:"actualidad",kInd:"Industria",kRes:"Investigación",
+hProj:"Proyectos destacados",hSkills:"Habilidades",hEdu:"Formación",hAw:"Premios y certificaciones",
+hContact:"Trabajemos juntos",cText:"Me encantará recibir mensajes de profesores sobre doctorados financiados y de equipos que necesiten a alguien para probar y evaluar productos de IA.",copy:"Copiar correo electrónico",copied:"Correo copiado",lEmail:"Correo",lPhone:"Teléfono / WhatsApp",lLoc:"Ubicación",loc:"Lahore, Pakistán",foot:"Un currículum vivo"},
+jobs:[["Senior SQA Engineer (SDET)","Dirijo la estrategia y la automatización de pruebas en las capas de API, integración e interfaz, ejecutadas como controles de calidad en CI con GitHub Actions y Jenkins. Verifico la integridad de los datos financieros con conciliaciones SQL y pruebo el control de acceso con Burp Suite y OWASP ZAP."],
+["Investigación de tesis MPhil","Diseño un sistema de detección de intrusiones basado en un transformer con atención para tráfico muy desequilibrado, con explicaciones SHAP que muestran a los analistas por qué saltó cada alerta. Director: Dr. Fahad Ahmed."],
+["Senior SQA Engineer","Evalué la calidad de las respuestas de IA y LLM con conjuntos de referencia y aserciones con tolerancia, probé la inyección de prompts y el saneamiento de entradas, y diseñé estrategias de prueba para pipelines de ML, incluido el análisis de sesgo y precisión."],
+["SQA Engineer","Construí frameworks de automatización web y móvil con Cypress, Selenium y Appium, y validé pipelines de ML en cuanto a reproducibilidad e integridad de datos."]],
+proj:[["Investigación · Best Paper","Marco de fiabilidad para IA agéntica","Un marco multidimensional que evalúa la fiabilidad de los sistemas de IA agénticos y hace explicable su evaluación."],
+["Investigación · Tesis","Detección de intrusiones explicable","Modelos transformer y SHAP para tráfico desequilibrado, y un marco DDoS sobre CICIDS2017 que evita fugas de datos, validado mediante acuerdo entre modelos y ablación de variables."],
+["Investigación","IA federada explicable","Modelos explicables que protegen la privacidad para vehículos eléctricos conectados y redes inteligentes con energías renovables."],
+["Investigación","Aprendizaje profundo para visión y medicina","YOLOv8 frente a YOLOv9 para detectar el uso del móvil al volante, explicado con SHAP, y análisis multi-CNN para detectar cáncer de pulmón."],
+["Investigación · NLP","Clasificación de categorías de empleo","Comparación de ML clásico, RNN/LSTM/GRU y BERT; Random Forest y BERT Large alcanzaron una precisión de 0,85."],
+["Industria · IA generativa","Reimagine: fotos de vehículos con IA","Una app para concesionarios que convierte 31 fotos de un vehículo en imágenes de estudio con el fondo del concesionario, usando modelos Gemini y SAM. Comprobé que la identidad del coche, las llantas, los cristales y la matrícula se mantienen y que cada serie es coherente."],
+["Industria · Visión artificial","Detección de daños en vehículos","IA que localiza y delimita abolladuras, arañazos y piezas rotas en fotos de vehículos, usando modelos Gemini y SAM. Verifiqué la precisión con imágenes etiquetadas y la estabilidad de los resultados con distintos ángulos e iluminación."],
+["Industria · Insurtech","Plataforma Jubilee Insurance","Calidad de extremo a extremo para una plataforma de seguros: automatización de API e interfaz, comprobaciones SQL de pólizas y pagos, y pruebas de seguridad."],
+["Industria · RR. HH.","TalentVista y HelloFriday","Pruebas de un sistema de IA que recomienda currículums y de una plataforma de RR. HH., incluida la evaluación de la calidad de las recomendaciones."],
+["Industria · TI","Gestión de activos TI de Unduit","Automatización web y móvil para un sistema de gestión de activos de TI que controla los dispositivos de la empresa."]],
+skills:["Aprendizaje automático","Evaluación y seguridad de IA","Programación","Pruebas y DevOps"],
+edu:[["MPhil en Ciencia de Datos","Tesis: sistema explicable de detección de intrusiones basado en transformer con atención y SHAP. Director: Dr. Fahad Ahmed."],["Grado en Sistemas de Telecomunicación"]],
+aw:["Best Paper Award, ICDSG 2026 (INABIMS y sección IEEE Indonesia)","Ponente, ICDSG 2026","English Access Microscholarship Program, Departamento de Estado de EE. UU."]},
+
+nl:{ui:{name:"Hamza Saleem",nAbout:"Over mij",nPubs:"Publicaties",nExp:"Ervaring",nProj:"Projecten",nSkills:"Vaardigheden",nContact:"Contact",langLabel:"Taal",
+role:"Senior SDET en <b>onderzoeker naar betrouwbaarheid van AI</b>",
+intro:"Ik test, meet en verklaar AI-systemen zodat je erop kunt vertrouwen. Ik combineer vijf jaar testautomatisering in het bedrijfsleven met onderzoek naar LLM-agents, verklaarbare AI en AI-beveiliging.",
+bEmail:"Mail mij",s1:"MPhil-gemiddelde (van 4,00)",s2:"Wetenschappelijke artikelen",s3:"Jaar werkervaring",s4:"Best Paper Award, ICDSG",
+seek:"Op zoek naar een volledig gefinancierde promotieplek (najaar 2027) in betrouwbare en verklaarbare AI, en open voor remote functies als SDET of in AI-kwaliteit.",
+checks:["MPhil Data Science, gemiddelde 3,86 / 4,00","Best Paper Award, ICDSG 2026 (IEEE Indonesia Section)","9 artikelen: 5 geaccepteerd, 4 in review","Ruim 5 jaar testen van web-, mobiele, API- en AI-systemen","Evaluatie van LLM-output en prompt-injectietests","Beschikbaar voor een gefinancierde promotie en remote werk"],passed:"geslaagd",
+hAbout:"Over mij",
+a1:"Ik onderzoek hoe AI-systemen betrouwbaar worden: hoe je de betrouwbaarheid en veiligheid van LLM-agents en deep-learningmodellen meet, verklaart en test.",
+a2:"Ik volg de MPhil Data Science aan NCBA&E in Lahore. Mijn scriptie, begeleid door dr. Fahad Ahmed, ontwikkelt een verklaarbaar inbraakdetectiesysteem met een attention-transformer en SHAP voor onevenwichtig netwerkverkeer.",
+a3:"In het bedrijfsleven werk ik als Senior SDET. Ik beoordeel LLM-output met golden datasets, test op prompt injection, controleer financiële data met SQL en bouw CI-kwaliteitspoorten die foutieve releases tegenhouden.",
+hInt:"Onderzoeksinteresses",ints:["Betrouwbaarheid en testen van LLM-gebaseerde en agentische AI-systemen","Verklaarbare kunstmatige intelligentie (XAI)","AI voor cyberbeveiliging en inbraakdetectie","Federated learning","Deep learning en transformers","Software engineering voor AI"],
+hPubs:"Publicaties",fAll:"Alle",fJ:"Tijdschrift",fC:"Congres",fR:"In review",kJ:"Tijdschrift",kC:"Congres",kR:"In review",best:"Best Paper Award",
+hExp:"Ervaring",present:"heden",kInd:"Bedrijfsleven",kRes:"Onderzoek",
+hProj:"Geselecteerde projecten",hSkills:"Vaardigheden",hEdu:"Opleiding",hAw:"Prijzen en certificaten",
+hContact:"Laten we samenwerken",cText:"Ik hoor graag van hoogleraren over gefinancierde promotieplekken, en van teams die iemand zoeken om AI-producten te testen en te beoordelen.",copy:"E-mailadres kopiëren",copied:"E-mail gekopieerd",lEmail:"E-mail",lPhone:"Telefoon / WhatsApp",lLoc:"Locatie",loc:"Lahore, Pakistan",foot:"Een levend cv"},
+jobs:[["Senior SQA Engineer (SDET)","Ik leid de teststrategie en automatisering op API-, integratie- en UI-niveau, uitgevoerd als CI-kwaliteitspoorten in GitHub Actions en Jenkins. Ik controleer de integriteit van financiële data met SQL-afstemming en test toegangscontrole met Burp Suite en OWASP ZAP."],
+["MPhil-scriptieonderzoek","Ontwerp van een inbraakdetectiesysteem met een attention-transformer voor sterk onevenwichtig verkeer, met SHAP-uitleg die analisten laat zien waarom elke melding afging. Begeleider: dr. Fahad Ahmed."],
+["Senior SQA Engineer","Beoordeelde de kwaliteit van AI- en LLM-output met golden datasets en tolerantiegebaseerde asserties, testte prompt injection en invoeropschoning en ontwierp teststrategieën voor ML-pipelines, inclusief bias- en nauwkeurigheidsanalyse."],
+["SQA Engineer","Bouwde web- en mobiele automatiseringsframeworks met Cypress, Selenium en Appium en valideerde ML-pipelines op reproduceerbaarheid en data-integriteit."]],
+proj:[["Onderzoek · Best Paper","Betrouwbaarheidsraamwerk voor agentische AI","Een multidimensionaal raamwerk dat de betrouwbaarheid van agentische AI-systemen beoordeelt en de evaluatie ervan verklaarbaar maakt."],
+["Onderzoek · Scriptie","Verklaarbare inbraakdetectie","Transformer- en SHAP-modellen voor onevenwichtig verkeer, plus een lekbewust DDoS-raamwerk op CICIDS2017, getoetst met modelovereenstemming en feature-ablatie."],
+["Onderzoek","Gefedereerde verklaarbare AI","Privacyvriendelijke, verklaarbare modellen voor verbonden elektrische voertuigen en slimme netten met hernieuwbare energie."],
+["Onderzoek","Deep learning voor beeld en geneeskunde","YOLOv8 tegenover YOLOv9 voor het herkennen van telefoongebruik in auto's, verklaard met SHAP, en multi-CNN-analyse voor de detectie van longkanker."],
+["Onderzoek · NLP","Classificatie van functiecategorieën","Vergelijking van klassieke ML, RNN/LSTM/GRU en BERT; Random Forest en BERT Large haalden een nauwkeurigheid van 0,85."],
+["Bedrijfsleven · Generatieve AI","Reimagine: AI-autofoto's","Een app voor autodealers die 31 foto's van een auto omzet in studiobeelden met de eigen achtergrond van de dealer, met Gemini- en SAM-modellen. Ik testte dat merk en model, velgen, ruiten en kenteken intact blijven en dat elke reeks consistent is."],
+["Bedrijfsleven · Computer vision","Schadedetectie aan voertuigen","AI die deuken, krassen en kapotte onderdelen op autofoto's vindt en omlijnt, met Gemini- en SAM-modellen. Ik controleerde de nauwkeurigheid tegen gelabelde beelden en hoe stabiel de resultaten zijn bij verschillende hoeken en belichting."],
+["Bedrijfsleven · Insurtech","Jubilee Insurance-platform","End-to-end kwaliteit voor een verzekeringsplatform: API- en UI-automatisering, SQL-controles op polis- en betalingsdata en beveiligingstests."],
+["Bedrijfsleven · HR-tech","TalentVista en HelloFriday","Tests van een AI-systeem dat cv's aanbeveelt en van een HR-platform, inclusief beoordeling van de kwaliteit van de aanbevelingen."],
+["Bedrijfsleven · IT","IT-assetbeheer van Unduit","Web- en mobiele automatisering voor een IT-assetbeheersysteem waarmee bedrijfsapparatuur wordt bijgehouden."]],
+skills:["Machine learning","AI-evaluatie en -beveiliging","Programmeren","Testen en DevOps"],
+edu:[["MPhil Data Science","Scriptie: verklaarbaar inbraakdetectiesysteem met attention-transformer en SHAP. Begeleider: dr. Fahad Ahmed."],["Bachelor Telecommunicatiesystemen"]],
+aw:["Best Paper Award, ICDSG 2026 (INABIMS & IEEE Indonesia Section)","Presentator, ICDSG 2026","English Access Microscholarship Program, Amerikaans ministerie van Buitenlandse Zaken"]},
+
+sv:{ui:{name:"Hamza Saleem",nAbout:"Om mig",nPubs:"Publikationer",nExp:"Erfarenhet",nProj:"Projekt",nSkills:"Kompetenser",nContact:"Kontakt",langLabel:"Språk",
+role:"Senior SDET och <b>forskare inom AI-tillförlitlighet</b>",
+intro:"Jag testar, mäter och förklarar AI-system så att man kan lita på dem. Jag kombinerar fem års testautomatisering i industrin med forskning om LLM-agenter, förklarbar AI och AI-säkerhet.",
+bEmail:"Mejla mig",s1:"Snittbetyg MPhil (av 4,00)",s2:"Forskningsartiklar",s3:"År i industrin",s4:"Best Paper Award, ICDSG",
+seek:"Söker en helt finansierad doktorandtjänst (hösten 2027) inom pålitlig och förklarbar AI, och är öppen för distansroller som SDET eller inom AI-kvalitet.",
+checks:["MPhil i datavetenskap, snitt 3,86 / 4,00","Best Paper Award, ICDSG 2026 (IEEE Indonesia Section)","9 artiklar: 5 antagna, 4 under granskning","Över 5 års testning av webb-, mobil-, API- och AI-system","Utvärdering av LLM-svar och test av promptinjektion","Tillgänglig för finansierad doktorandtjänst och distansarbete"],passed:"godkända",
+hAbout:"Om mig",
+a1:"Jag forskar om hur AI-system blir pålitliga: hur man mäter, förklarar och testar tillförlitligheten och säkerheten hos LLM-baserade agenter och djupinlärningsmodeller.",
+a2:"Jag läser MPhil i datavetenskap vid NCBA&E i Lahore. Min avhandling, med dr Fahad Ahmed som handledare, utvecklar ett förklarbart intrångsdetekteringssystem med en attention-transformer och SHAP för obalanserad nätverkstrafik.",
+a3:"I industrin arbetar jag som Senior SDET. Jag utvärderar LLM-svar med referensdataset, testar promptinjektion, verifierar finansiell data med SQL och bygger kvalitetsgrindar i CI som stoppar felaktiga releaser.",
+hInt:"Forskningsintressen",ints:["Tillförlitlighet och testning av LLM-baserade och agentiska AI-system","Förklarbar artificiell intelligens (XAI)","AI för cybersäkerhet och intrångsdetektering","Federerad inlärning","Djupinlärning och transformers","Mjukvaruteknik för AI"],
+hPubs:"Publikationer",fAll:"Alla",fJ:"Tidskrift",fC:"Konferens",fR:"Under granskning",kJ:"Tidskrift",kC:"Konferens",kR:"Under granskning",best:"Best Paper Award",
+hExp:"Erfarenhet",present:"nu",kInd:"Industri",kRes:"Forskning",
+hProj:"Utvalda projekt",hSkills:"Kompetenser",hEdu:"Utbildning",hAw:"Utmärkelser och certifikat",
+hContact:"Låt oss samarbeta",cText:"Jag hör gärna från professorer om finansierade doktorandtjänster, och från team som behöver någon som testar och utvärderar AI-produkter.",copy:"Kopiera e-postadress",copied:"E-post kopierad",lEmail:"E-post",lPhone:"Telefon / WhatsApp",lLoc:"Plats",loc:"Lahore, Pakistan",foot:"Ett levande CV"},
+jobs:[["Senior SQA Engineer (SDET)","Leder teststrategi och automatisering i API-, integrations- och UI-lagren, körda som kvalitetsgrindar i CI med GitHub Actions och Jenkins. Verifierar finansiell dataintegritet med SQL-avstämning och testar åtkomstkontroll med Burp Suite och OWASP ZAP."],
+["Avhandlingsforskning, MPhil","Utformar ett intrångsdetekteringssystem med attention-transformer för kraftigt obalanserad trafik, med SHAP-förklaringar som visar analytiker varför varje larm utlöstes. Handledare: dr Fahad Ahmed."],
+["Senior SQA Engineer","Utvärderade kvaliteten på AI- och LLM-svar med referensdataset och toleransbaserade kontroller, testade promptinjektion och indatasanering och utformade teststrategier för ML-pipelines, inklusive analys av bias och träffsäkerhet."],
+["SQA Engineer","Byggde ramverk för webb- och mobilautomatisering med Cypress, Selenium och Appium och validerade ML-pipelines för reproducerbarhet och dataintegritet."]],
+proj:[["Forskning · Best Paper","Tillförlitlighetsramverk för agentisk AI","Ett flerdimensionellt ramverk som bedömer hur tillförlitliga agentiska AI-system är och gör utvärderingen förklarbar."],
+["Forskning · Avhandling","Förklarbar intrångsdetektering","Transformer- och SHAP-modeller för obalanserad trafik, samt ett läckagemedvetet DDoS-ramverk på CICIDS2017 som prövats med modellöverensstämmelse och borttagning av variabler."],
+["Forskning","Federerad förklarbar AI","Integritetsskyddande, förklarbara modeller för uppkopplade elbilar och smarta elnät med förnybar energi."],
+["Forskning","Djupinlärning för bild och medicin","YOLOv8 mot YOLOv9 för att upptäcka mobilanvändning i fordon, förklarat med SHAP, samt multi-CNN-analys för upptäckt av lungcancer."],
+["Forskning · NLP","Klassificering av yrkeskategorier","Jämförde klassisk ML, RNN/LSTM/GRU och BERT; Random Forest och BERT Large nådde en träffsäkerhet på 0,85."],
+["Industri · Generativ AI","Reimagine: AI-bilder av fordon","En app för bilhandlare som gör om 31 fotografier av en bil till studiobilder med handlarens egen bakgrund, med Gemini- och SAM-modeller. Jag testade att bilens identitet, fälgar, rutor och registreringsskylt förblir intakta och att varje serie är enhetlig."],
+["Industri · Datorseende","Skadedetektering på fordon","AI som hittar och ringar in bucklor, repor och trasiga delar på fordonsbilder, med Gemini- och SAM-modeller. Jag kontrollerade träffsäkerheten mot märkta bilder och hur stabila resultaten är vid olika vinklar och ljus."],
+["Industri · Insurtech","Jubilee Insurance-plattformen","Kvalitet från början till slut för en försäkringsplattform: API- och UI-automatisering, SQL-kontroller av försäkrings- och betalningsdata samt säkerhetstester."],
+["Industri · HR-teknik","TalentVista och HelloFriday","Testning av ett AI-system som rekommenderar CV:n och av en HR-plattform, inklusive utvärdering av rekommendationernas kvalitet."],
+["Industri · IT","Unduits IT-tillgångshantering","Webb- och mobilautomatisering för ett system som håller ordning på företagets IT-utrustning."]],
+skills:["Maskininlärning","AI-utvärdering och säkerhet","Programmering","Testning och DevOps"],
+edu:[["MPhil i datavetenskap","Avhandling: förklarbart intrångsdetekteringssystem med attention-transformer och SHAP. Handledare: dr Fahad Ahmed."],["Kandidatexamen i telekommunikationssystem"]],
+aw:["Best Paper Award, ICDSG 2026 (INABIMS & IEEE Indonesia Section)","Presentatör, ICDSG 2026","English Access Microscholarship Program, USA:s utrikesdepartement"]}
+};
+</script>
+<script>
 {
 const T={
 en:{name:"Hamza Saleem",nAbout:"About",nPubs:"Publications",nExp:"Experience",nProj:"Projects",nSkills:"Skills",nContact:"Contact",langLabel:"Language",
@@ -509,6 +682,14 @@ const AW=[
 {en:"Generative AI Literacy – Simplilearn",y:"2026"},{en:"Playwright and TypeScript Essentials – CodeSignal",y:"2026"},{en:"Agile Scrum – Simplilearn",y:"2026"},{en:"Data Analysis Using Python – IBM",y:"2025"},{en:"Selenium with Java; Performance Testing",y:"2023"}
 ];
 
+for(const [L,E] of Object.entries(window.EU||{})){
+  T[L]=E.ui;
+  JOBS.forEach((j,i)=>{j.role[L]=E.jobs[i][0];j.d[L]=E.jobs[i][1]});
+  PROJ.forEach((p,i)=>{p.k[L]=E.proj[i][0];p.t[L]=E.proj[i][1];p.d[L]=E.proj[i][2]});
+  SKILLS.forEach((x,i)=>{x.t[L]=E.skills[i]});
+  EDU.forEach((e,i)=>{e.d[L]=E.edu[i][0];if(e.n)e.n[L]=E.edu[i][1]});
+  E.aw.forEach((a,i)=>{AW[i][L]=a});
+}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
 let lang="en",filter="all";
