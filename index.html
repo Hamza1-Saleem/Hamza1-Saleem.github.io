@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hamza Saleem Portfolio</title>
-<meta name="claude:search" content="A professional personal portfolio website for an AI reliability researcher and senior software test engineer. Visitors read the profile, publications, experience, projects, skills and contact details, and can switch the whole page between eleven languages including right-to-left scripts. It looks like a clean ruled research report with a dark test-run panel showing career milestones as passing checks. Also known as a CV website, academic homepage or personal resume site.">
+<meta name="claude:search" content="A professional personal portfolio website for an AI reliability researcher and senior software test engineer. Visitors read the profile, publications, experience, projects, skills and contact details, and can switch the whole page between eleven languages and between an industry view and a research view including right-to-left scripts. It looks like a clean ruled research report with a dark test-run panel showing career milestones as passing checks. Also known as a CV website, academic homepage or personal resume site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Sans+KR:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
@@ -43,11 +43,15 @@ h3{font-size:19px;line-height:1.3;margin:0}
 .nav a{text-decoration:none;padding:8px 10px;border-radius:8px;font-size:15px;color:var(--mute)}
 .nav a:hover{color:var(--ink);background:var(--panel)}
 .lang{display:flex;align-items:center;gap:6px}
+.mode{display:flex;border:1.5px solid var(--ink);border-radius:10px;overflow:hidden;flex:none}
+.mode button{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:6px 14px;border:0;background:var(--panel);color:var(--ink);cursor:pointer}
+.mode button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .lang select{font:inherit;font-size:16px;min-height:44px;padding:6px 34px 6px 12px;border:1.5px solid var(--ink);border-radius:10px;background:var(--panel);color:var(--ink);cursor:pointer;appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 17px) 55%,calc(100% - 12px) 55%;background-size:5px 5px;background-repeat:no-repeat}
 [dir=rtl] .lang select{padding:6px 12px 6px 34px;background-position:17px 55%,12px 55%}
 .lang svg{flex:none}
 select:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
-@media(max-width:860px){.nav{display:none}.lang{margin-inline-start:auto}}
+@media(max-width:860px){.nav{display:none}.mode{margin-inline-start:auto}}
+@media(max-width:420px){.brand>span:last-child{display:none}}
 </style>
 <header class="top">
   <div class="wrap">
@@ -60,6 +64,7 @@ select:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(
       <a href="#skills" data-t="nSkills">Skills</a>
       <a href="#contact" data-t="nContact">Contact</a>
     </nav>
+    <div class="mode" id="mode" role="group" aria-label="View"><button type="button" data-m="industry" id="mI">Industry</button><button type="button" data-m="research" id="mR">Research</button></div>
     <label class="lang"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3 3.2 3 15.8 0 19M12 2.5c-3 3.2-3 15.8 0 19"/></svg>
       <span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)" data-t="langLabel">Language</span>
       <select id="langSel">
@@ -116,9 +121,9 @@ select:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(
     </div>
     <div>
       <div class="stats">
-        <div class="stat k"><b class="ltr">3.86</b><span data-t="s1">MPhil CGPA (out of 4.00)</span></div>
-        <div class="stat"><b class="ltr">9</b><span data-t="s2">Research papers</span></div>
-        <div class="stat"><b class="ltr">5+</b><span data-t="s3">Years in industry</span></div>
+        <div class="stat k"><b class="ltr" id="v1">3.86</b><span data-t="s1">MPhil CGPA (out of 4.00)</span></div>
+        <div class="stat"><b class="ltr" id="v2">9</b><span data-t="s2">Research papers</span></div>
+        <div class="stat"><b class="ltr" id="v3">5+</b><span data-t="s3">Years in industry</span></div>
         <div class="stat k"><b class="ltr">2026</b><span data-t="s4">Best Paper Award, ICDSG</span></div>
       </div>
       <p class="seek"><span class="dot"></span><span data-t="seek"></span></p>
@@ -157,6 +162,7 @@ select:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(
   </div>
 </section>
 
+<main class="flow">
 <style>
 .two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
 .lead{font-size:18px;margin:0 0 16px}
@@ -184,6 +190,9 @@ select:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(
 
 <style>
 .alt{background:var(--panel);border-block:1px solid var(--rule)}
+.flow{display:flex;flex-direction:column}
+body.ind #experience{order:1}body.ind #projects{order:2}body.ind #skills{order:3}body.ind #publications{order:4}body.ind #about{order:5}
+.job ul{margin:0;padding-inline-start:18px;max-width:76ch}.job li{margin:5px 0}
 .phead{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between;margin-bottom:20px}
 .phead h2{margin:0}
 .filt{display:flex;flex-wrap:wrap;gap:8px}
@@ -278,6 +287,7 @@ select:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(
   </div>
 </section>
 
+</main>
 <style>
 .contact{background:var(--ink);color:var(--bg)}
 .contact h2{color:var(--bg)}
@@ -476,6 +486,71 @@ skills:["Maskininlärning","AI-utvärdering och säkerhet","Programmering","Test
 edu:[["MPhil i datavetenskap","Avhandling: förklarbart intrångsdetekteringssystem med attention-transformer och SHAP. Handledare: dr Fahad Ahmed."],["Kandidatexamen i telekommunikationssystem"]],
 aw:["Best Paper Award, ICDSG 2026 (INABIMS & IEEE Indonesia Section)","Presentatör, ICDSG 2026","English Access Microscholarship Program, USA:s utrikesdepartement"]}
 };
+</script>
+<script>
+window.IND={
+en:{mInd:"Industry",mRes:"Research",role:"Senior SDET and <b>AI quality engineer</b>",intro:"I own test strategy and automation for web, mobile, API and AI products. Five years across InsurTech, HR tech and IT asset management, with CI quality gates that stop bad releases and evaluation methods for AI output that isn't simply right or wrong.",seek:"Open to Senior SDET, QA Lead and AI Quality Engineer roles, remote or with relocation.",s1:"Years of test automation",s2:"Companies: InsurTech, media, IT",s3:"AI and enterprise products tested",
+checks:["API, integration, contract and UI automation","CI quality gates in GitHub Actions and Jenkins","SQL data integrity and financial reconciliation","AI/LLM output evaluation with golden datasets","Security testing: OWASP Top 10, Burp Suite, ZAP","Load and performance testing with JMeter"],
+sk:["Test strategy","UI and mobile","API and integration","Languages","Data verification","AI and LLM quality","Security testing","Performance and CI/CD"]},
+ur:{mInd:"صنعت",mRes:"تحقیق",role:"سینئر SDET اور <b>اے آئی کوالٹی انجینئر</b>",intro:"میں ویب، موبائل، API اور اے آئی پروڈکٹس کی ٹیسٹ حکمتِ عملی اور آٹومیشن کا ذمہ دار ہوں۔ انشورٹیک، ایچ آر ٹیک اور آئی ٹی اثاثہ جات مینجمنٹ میں پانچ سالہ تجربہ، ایسے CI کوالٹی گیٹس کے ساتھ جو ناقص ریلیز روکتے ہیں، اور اے آئی نتائج کی جانچ کے ایسے طریقے جو صرف درست یا غلط سے آگے دیکھتے ہیں۔",seek:"سینئر SDET، QA لیڈ اور اے آئی کوالٹی انجینئر کے عہدوں کے لیے دستیاب، ریموٹ یا منتقلی کے ساتھ۔",s1:"سال ٹیسٹ آٹومیشن",s2:"کمپنیاں: انشورٹیک، میڈیا، آئی ٹی",s3:"اے آئی اور انٹرپرائز پروڈکٹس کی جانچ",
+checks:["API، انٹیگریشن، کنٹریکٹ اور UI آٹومیشن","GitHub Actions اور Jenkins میں CI کوالٹی گیٹس","SQL سے ڈیٹا کی درستگی اور مالیاتی مطابقت","گولڈن ڈیٹا سیٹس سے اے آئی/LLM نتائج کی جانچ","سیکیورٹی ٹیسٹنگ: OWASP Top 10، Burp Suite، ZAP","JMeter سے لوڈ اور کارکردگی کی جانچ"],
+sk:["ٹیسٹ حکمتِ عملی","UI اور موبائل","API اور انٹیگریشن","زبانیں","ڈیٹا کی تصدیق","اے آئی اور LLM کوالٹی","سیکیورٹی ٹیسٹنگ","کارکردگی اور CI/CD"]},
+ar:{mInd:"صناعة",mRes:"بحث",role:"مهندس أول لأتمتة الاختبارات و<b>مهندس جودة الذكاء الاصطناعي</b>",intro:"أتولى استراتيجية الاختبار والأتمتة لمنتجات الويب والجوال وواجهات API والذكاء الاصطناعي. خمس سنوات في تقنية التأمين والموارد البشرية وإدارة أصول تقنية المعلومات، مع بوابات جودة في CI تمنع الإصدارات المعيبة، وأساليب لتقييم مخرجات الذكاء الاصطناعي التي لا تكون صحيحة أو خاطئة ببساطة.",seek:"متاح لوظائف مهندس أول لأتمتة الاختبارات وقائد ضمان الجودة ومهندس جودة الذكاء الاصطناعي، عن بُعد أو مع الانتقال.",s1:"سنوات في أتمتة الاختبارات",s2:"شركات: تأمين، إعلام، تقنية معلومات",s3:"منتجات ذكاء اصطناعي ومؤسسات تم اختبارها",
+checks:["أتمتة اختبارات API والتكامل والعقود وواجهة المستخدم","بوابات جودة CI في GitHub Actions وJenkins","سلامة البيانات والمطابقة المالية عبر SQL","تقييم مخرجات الذكاء الاصطناعي بمجموعات بيانات مرجعية","اختبار الأمان: OWASP Top 10 وBurp Suite وZAP","اختبار الحمل والأداء باستخدام JMeter"],
+sk:["استراتيجية الاختبار","الواجهة والجوال","API والتكامل","لغات البرمجة","التحقق من البيانات","جودة الذكاء الاصطناعي والنماذج اللغوية","اختبار الأمان","الأداء وCI/CD"]},
+de:{mInd:"Industrie",mRes:"Forschung",role:"Senior SDET und <b>KI-Qualitätsingenieur</b>",intro:"Ich verantworte Teststrategie und Automatisierung für Web-, Mobile-, API- und KI-Produkte. Fünf Jahre in InsurTech, HR-Tech und IT-Asset-Management, mit CI-Quality-Gates, die fehlerhafte Releases stoppen, und Bewertungsmethoden für KI-Ausgaben, die nicht einfach richtig oder falsch sind.",seek:"Offen für Stellen als Senior SDET, QA Lead oder KI-Qualitätsingenieur, remote oder mit Umzug.",s1:"Jahre Testautomatisierung",s2:"Unternehmen: InsurTech, Medien, IT",s3:"Getestete KI- und Unternehmensprodukte",
+checks:["API-, Integrations-, Contract- und UI-Automatisierung","CI-Quality-Gates in GitHub Actions und Jenkins","Datenintegrität und Finanzabgleich per SQL","Bewertung von KI/LLM-Ausgaben mit Golden Datasets","Sicherheitstests: OWASP Top 10, Burp Suite, ZAP","Last- und Performancetests mit JMeter"],
+sk:["Teststrategie","UI und Mobile","API und Integration","Sprachen","Datenprüfung","KI- und LLM-Qualität","Sicherheitstests","Performance und CI/CD"]},
+fr:{mInd:"Entreprise",mRes:"Recherche",role:"Senior SDET et <b>ingénieur qualité IA</b>",intro:"Je pilote la stratégie et l'automatisation des tests pour des produits web, mobiles, API et IA. Cinq ans dans l'assurtech, les RH et la gestion d'actifs IT, avec des barrières qualité en CI qui bloquent les versions défectueuses et des méthodes d'évaluation pour des sorties d'IA qui ne sont pas simplement justes ou fausses.",seek:"Ouvert aux postes de Senior SDET, QA Lead et ingénieur qualité IA, à distance ou avec relocalisation.",s1:"Années d'automatisation des tests",s2:"Entreprises : assurtech, médias, IT",s3:"Produits IA et métiers testés",
+checks:["Automatisation API, intégration, contrats et interface","Barrières qualité CI dans GitHub Actions et Jenkins","Intégrité des données et rapprochement financier en SQL","Évaluation des sorties IA/LLM avec des jeux de référence","Tests de sécurité : OWASP Top 10, Burp Suite, ZAP","Tests de charge et de performance avec JMeter"],
+sk:["Stratégie de test","Interface et mobile","API et intégration","Langages","Vérification des données","Qualité IA et LLM","Tests de sécurité","Performance et CI/CD"]},
+it:{mInd:"Industria",mRes:"Ricerca",role:"Senior SDET e <b>ingegnere della qualità dell'IA</b>",intro:"Gestisco strategia e automazione dei test per prodotti web, mobile, API e IA. Cinque anni tra InsurTech, HR tech e gestione degli asset IT, con quality gate in CI che bloccano i rilasci difettosi e metodi di valutazione per output di IA che non sono semplicemente giusti o sbagliati.",seek:"Disponibile per ruoli di Senior SDET, QA Lead e AI Quality Engineer, da remoto o con trasferimento.",s1:"Anni di automazione dei test",s2:"Aziende: InsurTech, media, IT",s3:"Prodotti IA e aziendali testati",
+checks:["Automazione di API, integrazione, contratti e interfaccia","Quality gate CI in GitHub Actions e Jenkins","Integrità dei dati e riconciliazione finanziaria con SQL","Valutazione degli output IA/LLM con golden dataset","Test di sicurezza: OWASP Top 10, Burp Suite, ZAP","Test di carico e prestazioni con JMeter"],
+sk:["Strategia di test","Interfaccia e mobile","API e integrazione","Linguaggi","Verifica dei dati","Qualità di IA e LLM","Test di sicurezza","Prestazioni e CI/CD"]},
+es:{mInd:"Industria",mRes:"Investigación",role:"Senior SDET e <b>ingeniero de calidad de IA</b>",intro:"Dirijo la estrategia y la automatización de pruebas de productos web, móviles, API e IA. Cinco años en insurtech, RR. HH. y gestión de activos de TI, con controles de calidad en CI que frenan versiones defectuosas y métodos para evaluar respuestas de IA que no son simplemente correctas o incorrectas.",seek:"Abierto a puestos de Senior SDET, QA Lead e ingeniero de calidad de IA, en remoto o con reubicación.",s1:"Años de automatización de pruebas",s2:"Empresas: insurtech, medios, TI",s3:"Productos de IA y empresariales probados",
+checks:["Automatización de API, integración, contratos e interfaz","Controles de calidad en CI con GitHub Actions y Jenkins","Integridad de datos y conciliación financiera con SQL","Evaluación de respuestas de IA/LLM con conjuntos de referencia","Pruebas de seguridad: OWASP Top 10, Burp Suite, ZAP","Pruebas de carga y rendimiento con JMeter"],
+sk:["Estrategia de pruebas","Interfaz y móvil","API e integración","Lenguajes","Verificación de datos","Calidad de IA y LLM","Pruebas de seguridad","Rendimiento y CI/CD"]},
+nl:{mInd:"Bedrijfsleven",mRes:"Onderzoek",role:"Senior SDET en <b>AI-kwaliteitsengineer</b>",intro:"Ik ben verantwoordelijk voor teststrategie en automatisering van web-, mobiele, API- en AI-producten. Vijf jaar in insurtech, HR-tech en IT-assetbeheer, met CI-kwaliteitspoorten die foutieve releases tegenhouden en evaluatiemethoden voor AI-output die niet simpelweg goed of fout is.",seek:"Open voor functies als Senior SDET, QA Lead en AI Quality Engineer, remote of met verhuizing.",s1:"Jaar testautomatisering",s2:"Bedrijven: insurtech, media, IT",s3:"Geteste AI- en bedrijfsproducten",
+checks:["API-, integratie-, contract- en UI-automatisering","CI-kwaliteitspoorten in GitHub Actions en Jenkins","Data-integriteit en financiële afstemming met SQL","Evaluatie van AI/LLM-output met golden datasets","Beveiligingstests: OWASP Top 10, Burp Suite, ZAP","Belasting- en performancetests met JMeter"],
+sk:["Teststrategie","UI en mobiel","API en integratie","Talen","Dataverificatie","AI- en LLM-kwaliteit","Beveiligingstests","Performance en CI/CD"]},
+sv:{mInd:"Industri",mRes:"Forskning",role:"Senior SDET och <b>AI-kvalitetsingenjör</b>",intro:"Jag ansvarar för teststrategi och automatisering av webb-, mobil-, API- och AI-produkter. Fem år inom insurtech, HR-teknik och IT-tillgångshantering, med kvalitetsgrindar i CI som stoppar felaktiga releaser och metoder för att utvärdera AI-svar som inte bara är rätt eller fel.",seek:"Öppen för roller som Senior SDET, QA Lead och AI Quality Engineer, på distans eller med flytt.",s1:"År av testautomatisering",s2:"Företag: insurtech, media, IT",s3:"Testade AI- och företagsprodukter",
+checks:["Automatisering av API, integration, kontrakt och UI","Kvalitetsgrindar i CI med GitHub Actions och Jenkins","Dataintegritet och finansiell avstämning med SQL","Utvärdering av AI/LLM-svar med referensdataset","Säkerhetstestning: OWASP Top 10, Burp Suite, ZAP","Last- och prestandatest med JMeter"],
+sk:["Teststrategi","UI och mobil","API och integration","Språk","Dataverifiering","AI- och LLM-kvalitet","Säkerhetstestning","Prestanda och CI/CD"]},
+ko:{mInd:"산업",mRes:"연구",role:"시니어 SDET 및 <b>AI 품질 엔지니어</b>",intro:"웹·모바일·API·AI 제품의 테스트 전략과 자동화를 책임집니다. 인슈어테크, HR 테크, IT 자산 관리 분야에서 5년간 일하며, 결함 있는 릴리스를 막는 CI 품질 게이트와 단순히 맞고 틀림으로 판단할 수 없는 AI 출력의 평가 방법을 구축했습니다.",seek:"시니어 SDET, QA 리드, AI 품질 엔지니어 직무를 찾고 있으며 원격 또는 이주 근무가 가능합니다.",s1:"년 테스트 자동화 경력",s2:"개 회사: 인슈어테크, 미디어, IT",s3:"개 AI 및 기업용 제품 테스트",
+checks:["API·통합·계약·UI 테스트 자동화","GitHub Actions와 Jenkins의 CI 품질 게이트","SQL을 통한 데이터 무결성 및 금융 대사 검증","골든 데이터셋 기반 AI/LLM 출력 평가","보안 테스트: OWASP Top 10, Burp Suite, ZAP","JMeter를 이용한 부하 및 성능 테스트"],
+sk:["테스트 전략","UI 및 모바일","API 및 통합","언어","데이터 검증","AI 및 LLM 품질","보안 테스트","성능 및 CI/CD"]},
+zh:{mInd:"业界",mRes:"科研",role:"高级测试开发工程师与 <b>AI 质量工程师</b>",intro:"我负责 Web、移动端、API 和 AI 产品的测试策略与自动化。五年经验覆盖保险科技、人力资源科技和 IT 资产管理，搭建能阻止缺陷版本发布的 CI 质量门禁，并为无法简单判定对错的 AI 输出设计评估方法。",seek:"正在寻找高级 SDET、QA 负责人或 AI 质量工程师职位，可远程或接受搬迁。",s1:"年测试自动化经验",s2:"家公司：保险科技、媒体、IT",s3:"款经测试的 AI 与企业产品",
+checks:["API、集成、契约与 UI 自动化测试","GitHub Actions 与 Jenkins 中的 CI 质量门禁","用 SQL 校验数据完整性与财务对账","用黄金数据集评估 AI/大语言模型输出","安全测试：OWASP Top 10、Burp Suite、ZAP","使用 JMeter 进行负载与性能测试"],
+sk:["测试策略","UI 与移动端","API 与集成","编程语言","数据校验","AI 与大语言模型质量","安全测试","性能与 CI/CD"]}
+};
+window.SKI=[
+["Test planning","Traceability matrix","Acceptance criteria","Defect lifecycle","Root cause analysis","Quality gates","Agile / Scrum"],
+["Playwright","Cypress","Selenium","Appium","Laravel Dusk","Page Object Model","Cross-browser","Responsive"],
+["REST APIs","Postman","JSON","Integration testing","Contract testing","Auth testing"],
+["TypeScript","JavaScript","Java","Python","SQL"],
+["SQL validation","Data integrity","Financial reconciliation","Test data management"],
+["LLM evaluation","Golden datasets","Tolerance-based assertions","ML model validation","Python test harnesses"],
+["Prompt injection","Access control","Burp Suite","OWASP ZAP","OWASP Top 10","Penetration testing"],
+["JMeter","BlazeMeter","Load & stress","GitHub Actions","Jenkins","CI regression"]
+];
+window.BUL=[
+["Own the test strategy and automation framework across API, integration, UI and regression layers for InsurTech platforms, including Jubilee Insurance.",
+"Convert product acceptance criteria into automated, traceable test suites, kept in a requirement-to-test traceability matrix.",
+"Built CI-gated regression with Playwright (TypeScript) and Postman in GitHub Actions and Jenkins; quality gates block merges and releases on failure.",
+"Verify policy, premium and payment data with SQL, including reconciliation checks so every transaction balances.",
+"Own the defect lifecycle: triage, reproduction, root cause analysis with engineering and fix verification; report quality trends to leadership.",
+"Test authorization and role-based access with Burp Suite and OWASP ZAP; deliver cross-browser, responsive web and mobile coverage."],
+null,
+["Designed end-to-end test strategies for ML pipelines, data workflows and AI applications, including the Reimagine AI product and the HelloFriday HR platform.",
+"Evaluated AI/LLM output with golden datasets and tolerance-based assertions instead of exact-match checks; tested prompt injection and input sanitization.",
+"Automated model lifecycle testing (preprocessing, training, validation, evaluation, deployment) in CI with Jenkins and GitHub Actions.",
+"Built and maintained Playwright, Cypress and Selenium suites that expanded cross-browser coverage and reduced regression time.",
+"Ran security tests and vulnerability assessments on web apps and APIs with Burp Suite and OWASP ZAP, and load tests with JMeter and BlazeMeter against latency targets."],
+["Developed automation frameworks with Cypress, Selenium, Appium and the Page Object Model for the Unduit IT Asset Management System (web and mobile).",
+"Performed REST API testing, backend verification and SQL database validation to keep data consistent across services.",
+"Executed functional, regression, smoke and exploratory testing across multiple releases.",
+"Integrated automated tests into CI/CD pipelines with DevOps and development teams to speed up release cycles."]
+];
 </script>
 <script>
 {
@@ -692,7 +767,7 @@ for(const [L,E] of Object.entries(window.EU||{})){
 }
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
-let lang="en",filter="all";
+let lang="en",filter="all",mode="research";
 const pick=o=>o?(o[lang]||o.en):"";
 
 function render(){
@@ -701,25 +776,36 @@ function render(){
   document.documentElement.dir=(lang==="ur"||lang==="ar")?"rtl":"ltr";
   document.querySelectorAll("[data-t]").forEach(e=>{if(t[e.dataset.t]!=null)e.textContent=t[e.dataset.t]});
   document.querySelectorAll("[data-th]").forEach(e=>{e.innerHTML=t[e.dataset.th]});
-  $("checks").innerHTML=t.checks.map((c,i)=>`<div class="check" style="animation-delay:${i*90}ms"><span class="ok">✓</span><span class="tx">${esc(c)}</span><span class="ms">${[12,8,21,15,9,4][i]}ms</span></div>`).join("");
-  $("passCount").textContent=`${t.checks.length} ${t.passed}`;
+  const I=IND[lang]||IND.en,ind=mode==="industry";
+  document.body.classList.toggle("ind",ind);
+  $("mI").textContent=I.mInd;$("mR").textContent=I.mRes;
+  $("mI").setAttribute("aria-pressed",ind);$("mR").setAttribute("aria-pressed",!ind);
+  const V=ind?["5+","3","6"]:["3.86","9","5+"];V.forEach((v,i)=>$("v"+(i+1)).textContent=v);
+  document.querySelector("#v1").closest(".stat").classList.toggle("k",!ind);
+  if(ind){document.querySelector("[data-th=role]").innerHTML=I.role;document.querySelector("[data-t=intro]").textContent=I.intro;document.querySelector("[data-t=seek]").textContent=I.seek;["s1","s2","s3"].forEach(k=>document.querySelector("[data-t="+k+"]").textContent=I[k])}
+  const CH=ind?I.checks:t.checks;
+  $("checks").innerHTML=CH.map((c,i)=>`<div class="check" style="animation-delay:${i*90}ms"><span class="ok">✓</span><span class="tx">${esc(c)}</span><span class="ms">${[12,8,21,15,9,4][i]}ms</span></div>`).join("");
+  $("passCount").textContent=`${CH.length} ${t.passed}`;
   $("ints").innerHTML=t.ints.map(x=>`<li>${esc(x)}</li>`).join("");
   const F=[["all",t.fAll],["J",t.fJ],["C",t.fC],["R",t.fR]];
   $("filt").innerHTML=F.map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${k===filter}">${esc(l)} <span class="ltr">${k==="all"?PUBS.length:PUBS.filter(p=>p.k===k).length}</span></button>`).join("");
   const kl={J:t.kJ,C:t.kC,R:t.kR};
   $("pubs").innerHTML=PUBS.filter(p=>filter==="all"||p.k===filter).map(p=>`<li class="pub"><div class="y ltr">${p.y}<small>${esc(kl[p.k])}</small></div><div><div class="ti">${esc(p.ti)}</div><div class="au">${p.au}</div><div class="ve">${esc(p.ve)}</div>${p.award?`<span class="tag award">★ ${esc(t.best)}</span>`:""}${p.k==="R"?`<span class="tag rev">${esc(t.kR)}</span>`:""}${p.doi?`<a class="doi ltr" href="https://doi.org/${p.doi}" target="_blank" rel="noopener">DOI ${p.doi} ↗</a>`:""}</div></li>`).join("");
-  $("jobs").innerHTML=JOBS.map(j=>`<li class="job${j.cur?" cur":""}"><div><div class="when"><span class="ltr">${j.from}</span> – ${j.to?`<span class="ltr">${j.to}</span>`:esc(t.present)}</div><span class="kind">${esc(t[j.kind])}</span></div><div><h3>${esc(pick(j.role))}</h3><div class="org">${esc(j.org)}</div><p>${esc(pick(j.d))}</p></div></li>`).join("");
-  $("projs").innerHTML=PROJ.map(p=>`<article class="card"><span class="k">${esc(pick(p.k))}</span><h3>${esc(pick(p.t))}</h3><p>${esc(pick(p.d))}</p><div class="chips">${p.tags.map(x=>`<span>${esc(x)}</span>`).join("")}</div></article>`).join("");
-  $("skills-g").innerHTML=SKILLS.map(s=>`<div class="skg"><h3>${esc(pick(s.t))}</h3><div class="chips">${s.c.map(x=>`<span>${esc(x)}</span>`).join("")}</div></div>`).join("");
+  $("jobs").innerHTML=JOBS.map((j,i)=>[j,i]).filter(([j])=>!(ind&&j.kind==="kRes")).map(([j,i])=>`<li class="job${j.cur?" cur":""}"><div><div class="when"><span class="ltr">${j.from}</span> – ${j.to?`<span class="ltr">${j.to}</span>`:esc(t.present)}</div><span class="kind">${esc(t[j.kind])}</span></div><div><h3>${esc(pick(j.role))}</h3><div class="org">${esc(j.org)}</div>${ind&&lang==="en"&&BUL[i]?`<ul>${BUL[i].map(b=>`<li>${esc(b)}</li>`).join("")}</ul>`:`<p>${esc(pick(j.d))}</p>`}</div></li>`).join("");
+  $("projs").innerHTML=(ind?[...PROJ.slice(5),...PROJ.slice(0,5)]:PROJ).map(p=>`<article class="card"><span class="k">${esc(pick(p.k))}</span><h3>${esc(pick(p.t))}</h3><p>${esc(pick(p.d))}</p><div class="chips">${p.tags.map(x=>`<span>${esc(x)}</span>`).join("")}</div></article>`).join("");
+  $("skills-g").innerHTML=(ind?SKI.map((c,i)=>({t:{en:I.sk[i]},c})):SKILLS).map(s=>`<div class="skg"><h3>${esc(pick(s.t))}</h3><div class="chips">${s.c.map(x=>`<span>${esc(x)}</span>`).join("")}</div></div>`).join("");
   $("edu").innerHTML=EDU.map(e=>`<div class="ed"><div class="g ltr">${e.g}<small style="font-size:15px;color:var(--mute);font-weight:500"> / 4.00</small></div><h3>${esc(pick(e.d))}</h3><div class="s ltr" style="text-align:start">${esc(e.s)}</div>${e.n?`<p>${esc(pick(e.n))}</p>`:""}</div>`).join("");
   $("awards").innerHTML=AW.map(a=>`<li>${esc(pick(a))} <small class="ltr">· ${a.y}</small></li>`).join("");
-  $("langSel").value=lang;
+  $("about").classList.toggle("alt",false);$("langSel").value=lang;
 }
 
 $("filt").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;filter=b.dataset.f;render()});
 $("langSel").addEventListener("change",e=>{lang=e.target.value;try{localStorage.setItem("hs-lang",lang)}catch(_){}render()});
 $("copyBtn").addEventListener("click",async()=>{const b=$("copyBtn");try{await navigator.clipboard.writeText("hamzasaleemsepra786@gmail.com");b.textContent=T[lang].copied}catch(_){b.textContent="hamzasaleemsepra786@gmail.com"}setTimeout(()=>{b.textContent=T[lang].copy},2200)});
 
+$("mode").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;mode=b.dataset.m;try{history.replaceState(null,"","#"+mode)}catch(_){location.hash=mode}try{localStorage.setItem("hs-mode",mode)}catch(_){}render()});
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(h==="industry"||h==="research"){mode=h;render()}});
+{const h=location.hash.slice(1);let sm=null;try{sm=localStorage.getItem("hs-mode")}catch(_){}mode=(h==="industry"||h==="research")?h:(sm==="industry"?"industry":"research")}
 let saved=null;try{saved=localStorage.getItem("hs-lang")}catch(_){}
 const nav=(navigator.language||"en").slice(0,2);
 lang=T[saved]?saved:(T[nav]?nav:"en");
