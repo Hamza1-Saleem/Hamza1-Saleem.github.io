@@ -8,7 +8,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="format-detection" content="telephone=no">
 <title>Hamza Saleem Portfolio</title>
-<meta name="claude:search" content="A professional personal portfolio website for an AI reliability researcher and senior software test engineer. Visitors read the profile, publications, experience, projects, skills and contact details, and can switch the whole page between eleven languages and between an industry view and a research view including right-to-left scripts. It shows a round profile photo and looks like a clean ruled research report with a dark test-run panel showing career milestones as passing checks. Also known as a CV website, academic homepage or personal resume site.">
+<meta name="claude:search" content="A professional personal portfolio website for an AI reliability researcher and senior software test engineer. Visitors read the profile, publications, experience, projects, skills and contact details, can start a WhatsApp chat, and can switch the whole page between eleven languages and between an industry view and a research view including right-to-left scripts. It shows a round profile photo and looks like a clean ruled research report with a dark test-run panel showing career milestones as passing checks. Also known as a CV website, academic homepage or personal resume site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Sans+KR:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
@@ -112,6 +112,12 @@ select:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(
 .btns{display:flex;flex-wrap:wrap;gap:10px}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:10px;border:1.5px solid var(--ink);text-decoration:none;font-weight:700;font-size:15px;background:var(--panel)}
 .btn.p{background:var(--brick);border-color:var(--brick);color:#fff}
+.btn.wa{background:#25d366;border-color:#25d366;color:#05371a}
+.wafab{position:fixed;z-index:20;bottom:calc(18px + env(safe-area-inset-bottom,0px));right:18px;width:58px;height:58px;border-radius:50%;background:#25d366;color:#05371a;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25);text-decoration:none}
+[dir=rtl] .wafab{right:auto;left:18px}
+.wafab svg{width:28px;height:28px}
+.wafab:hover{transform:scale(1.06)}
+footer{padding-bottom:90px!important}
 .btn:hover{transform:translateY(-1px)}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:2px solid var(--ink)}
 .stat{padding:16px 4px 14px;border-bottom:1px solid var(--rule)}
@@ -132,6 +138,7 @@ select:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(
       <p class="intro" data-t="intro"></p>
       <div class="btns">
         <a class="btn p" href="mailto:hamzasaleemsepra786@gmail.com"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span data-t="bEmail">Email me</span></a>
+        <a class="btn wa" href="https://wa.me/923237879143?text=Hi%20Hamza%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 8.6c0 3.3 3 6.4 6.4 6.4l1.1-1.5-2-1-1 .8a5 5 0 0 1-2.8-2.8l.8-1-1-2z" fill="currentColor" stroke="none"/></svg><span>WhatsApp</span></a>
         <a class="btn" href="https://www.linkedin.com/in/hamza-saleem-954baa1ba" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a class="btn" href="https://github.com/Hamza1-Saleem" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a class="btn" href="https://scholar.google.com/citations?user=-QmT-gcAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>
@@ -329,12 +336,14 @@ footer{padding:20px max(5vw,16px);font-size:14px;color:var(--mute);text-align:ce
     <ul class="cl">
       <li><span data-t="lEmail">Email</span><a href="mailto:hamzasaleemsepra786@gmail.com">hamzasaleemsepra786@gmail.com</a></li>
       <li><span data-t="lPhone">Phone / WhatsApp</span><a href="tel:+923237879143">+92 323 7879143</a></li>
+      <li><span>WhatsApp</span><a href="https://wa.me/923237879143?text=Hi%20Hamza%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer">wa.me/923237879143</a></li>
       <li><span data-t="lLoc">Location</span><b data-t="loc">Lahore, Pakistan</b></li>
       <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/hamza-saleem-954baa1ba" target="_blank" rel="noopener noreferrer">linkedin.com/in/hamza-saleem-954baa1ba</a></li>
       <li><span>GitHub</span><a href="https://github.com/Hamza1-Saleem" target="_blank" rel="noopener noreferrer">github.com/Hamza1-Saleem</a></li>
     </ul>
   </div>
 </section>
+<a class="wafab" href="https://wa.me/923237879143?text=Hi%20Hamza%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 8.6c0 3.3 3 6.4 6.4 6.4l1.1-1.5-2-1-1 .8a5 5 0 0 1-2.8-2.8l.8-1-1-2z" fill="currentColor" stroke="none"/></svg></a>
 <footer><span data-t="foot"></span> · <span class="ltr">© 2026 Hamza Saleem</span></footer>
 
 <script>
